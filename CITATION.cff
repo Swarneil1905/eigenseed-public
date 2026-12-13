@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the version and exact artifact digest used in any comparison."
+type: software
+title: "Eigenseed Foundation 30M Research Preview"
+version: "0.1.0"
+authors:
+  - name: "Eigenseed Research"
+abstract: "A small English story completion model and CPU inference reference. Source-only research preview."
+license: MIT
+repository-code: "https://github.com/Swarneil1905/eigenseed-public"

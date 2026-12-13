@@ -1,0 +1,158 @@
+{
+  "candidate": "Eigenseed Foundation 30M Research Preview",
+  "files": {
+    "CHANGELOG.md": {
+      "bytes": 415,
+      "sha256": "cd92ca9366dcd954d2f7a24ae0f375328da90675bb348f69501c7cccad161f96"
+    },
+    "CITATION.cff": {
+      "bytes": 411,
+      "sha256": "bf074f450f3f61a489b9312217acc1ca27d839a620945a23e7ec7bc5f3eb20f5"
+    },
+    "INTERFACE.md": {
+      "bytes": 4783,
+      "sha256": "c58bc08f8776a2bb01932f64a6338b60f68b354aafe1acb3131839529ce23e4d"
+    },
+    "LICENSE": {
+      "bytes": 1073,
+      "sha256": "4c63222f70c2233b765b1674e19f3b8d61f88b1d5c9fd20897824e1cd3a17baf"
+    },
+    "MODEL_CARD.md": {
+      "bytes": 3336,
+      "sha256": "62025d5d1a3706be3bdde460c0cf0b07c6189cbfc838763d183bba665bc187a2"
+    },
+    "NOTICES.md": {
+      "bytes": 2719,
+      "sha256": "6f1ed9548cf95581290373a63eec8748e53d8e04f1f955ab5f7ecb7456a18a38"
+    },
+    "README.md": {
+      "bytes": 4193,
+      "sha256": "7c0c0de94fa751dd50e297d52881635c8f839c92da6d04327585c8470b17f7ea"
+    },
+    "REPRODUCE.md": {
+      "bytes": 2589,
+      "sha256": "f19e9634194ebe5ca5e0e9ed4566c874e8e0b0f235e7a30dc47aada8e0ae4d69"
+    },
+    "UPSTREAM-MIT.txt": {
+      "bytes": 1073,
+      "sha256": "4c63222f70c2233b765b1674e19f3b8d61f88b1d5c9fd20897824e1cd3a17baf"
+    },
+    "__init__.py": {
+      "bytes": 56,
+      "sha256": "40efb8e013cd3027ac3f26123f3b860cea5ae04d62d1ff217713d4078b44b789"
+    },
+    "assets/eigenseed-logo.png": {
+      "bytes": 993758,
+      "sha256": "7608ab8295465549defdce59050e702cfddeb8e8d17b26c794984929a24f2eb6"
+    },
+    "benchmark.py": {
+      "bytes": 1990,
+      "sha256": "6f78d686810589d327d5c61e53ef2fc02e6078595e788f60c3112c768e966763"
+    },
+    "check_snapshot.py": {
+      "bytes": 1424,
+      "sha256": "461a428fa3952343e6fd7c12a265ae1ed7a1c9ce272a2982bf5cd1c10ea63348"
+    },
+    "expected.json": {
+      "bytes": 40884,
+      "sha256": "d8b5d7bb91ae942051f7db1518a44babe0c1a1fb3dd5466432616d52001689b3"
+    },
+    "fixtures.py": {
+      "bytes": 2185,
+      "sha256": "1b51f27c9edc11ee71119b869b29b73704923e8d58ec5c63a07beb0098fe217b"
+    },
+    "foundation.py": {
+      "bytes": 11124,
+      "sha256": "0ebb968afff6ee7cbf9cb5942163de8d6c199773139766bafa7b3a932220ed64"
+    },
+    "generate.py": {
+      "bytes": 893,
+      "sha256": "bc1e831e8c3c0d5266693b694ace672bacd0309e7984d643c78f42575473b404"
+    },
+    "modeling_eigenseed.py": {
+      "bytes": 5394,
+      "sha256": "3f105cdfd6582d5d02f738cc612c5ea79dbb392f2facbad31ed246df7e5550d3"
+    },
+    "requirements-hf.txt": {
+      "bytes": 129,
+      "sha256": "26b1a621d3e82e225433b9b7fc545606cd5f77ebed6fbe2e597e16a4b2e0eb3e"
+    },
+    "requirements-mac.lock": {
+      "bytes": 426,
+      "sha256": "72eabc4525599f8848298fc387e2f9629db6d09445a46ee51a37b4e9d39ece9b"
+    },
+    "requirements.txt": {
+      "bytes": 46,
+      "sha256": "1ea751e2897f45f4aadad129afbe30dbe63b5c42ffc0ff026645cae50391eae8"
+    },
+    "runtime/CMakeLists.txt": {
+      "bytes": 973,
+      "sha256": "87dba349af2a12065d4bae658fe7236536c7a02d2ba9e31f45318a2f0dea8ccf"
+    },
+    "runtime/README.md": {
+      "bytes": 3840,
+      "sha256": "9f50d47416d4b15c70b4ab1cd4cbe0a04b1c214c955972edd26b102860fb4812"
+    },
+    "runtime/UNICODE-LICENSE.txt": {
+      "bytes": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    "runtime/categories.inc": {
+      "bytes": 13170,
+      "sha256": "41df6be55e148c7a7405c3a53ede007a83d51f87d7cd562409a2a3819415d567"
+    },
+    "runtime/eigenseed.cpp": {
+      "bytes": 7723,
+      "sha256": "ba627c989f6a2d83d8dfa9237b93916c618f90239717e2193c8abf640a13016d"
+    },
+    "runtime/foundation.hpp": {
+      "bytes": 6774,
+      "sha256": "e12f5266695c2ec5ebffd96971c95134146d272b16499c145322bd11dfa1223d"
+    },
+    "runtime/loader.hpp": {
+      "bytes": 5554,
+      "sha256": "b540a91d818222f883f2219dde59f7d60b74c8239cf618da2a7c821040882914"
+    },
+    "runtime/tests/bench.py": {
+      "bytes": 1176,
+      "sha256": "17aeeeb126426ca2a845175dfd45bf71af2c8cb38c3abc46087d746fd5f9ae16"
+    },
+    "runtime/tests/categories.py": {
+      "bytes": 880,
+      "sha256": "1230923f8b735172fe3824f8df1580701d98c249bfa1cdbb286983b60df312a5"
+    },
+    "runtime/tests/parity.py": {
+      "bytes": 6845,
+      "sha256": "3773bd660363a6fd3d3d949f6e12f0cfc1424b4e78531fc257bce013ea63b949"
+    },
+    "runtime/tests/rejections.py": {
+      "bytes": 4632,
+      "sha256": "d2af72debf24d97bbcefa4c0b3e5f108d1a29cd13a0376ca1eea84634e423145"
+    },
+    "runtime/tests/unit.cpp": {
+      "bytes": 2896,
+      "sha256": "cba7e070ca8249c15436a529d524bef3964161996a1f4ba7d5179a7ca92b38b7"
+    },
+    "runtime/tokenizer.hpp": {
+      "bytes": 7131,
+      "sha256": "0ec178f7d22e00bd39fd16923987d0e37bff6f9f11c0646b6364c09bb06788ab"
+    },
+    "test_hf.py": {
+      "bytes": 1910,
+      "sha256": "fae369796a94801e8843713e0d1f838cac1ce53979b2a22f92dbad559a9a0386"
+    },
+    "test_reference.py": {
+      "bytes": 2359,
+      "sha256": "d7292328a06ef88ff375d9ebbdd1bd18683e6c69e664995ecfa6049978bf4bce"
+    },
+    "test_weights.py": {
+      "bytes": 995,
+      "sha256": "c845583538e9be61ae62cc05122e46b8202e835ea5537687e96104679df881e7"
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Swarneil1905/eigenseed-public",
+  "scope": "code-only",
+  "tag": "v0.1.0",
+  "version": "0.1.0"
+}
