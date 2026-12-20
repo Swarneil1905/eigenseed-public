@@ -2,7 +2,7 @@
 
 One sequence at a time, C++17, little-endian IEEE FP32. The executable
 accepts a directory containing matching model.safetensors and bpe.json.
-Both assets require independent verification and are absent from this
+Both assets are in the [model ZIP](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-D65-W-v0.2.0.zip), separate from this
 source package. CMake 3.20+ and a C++17 toolchain are sufficient to build.
 No inference-time Python or network dependency.
 

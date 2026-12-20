@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Released D65-W in FP32 Safetensors with its matching fitted byte BPE tokenizer as a separate download.
+- Added Story Studio with a local browser worker, streaming text, seed controls and cancellation.
+- Documented weighted ending supervision, model limitations, artifact checksums and reproduction steps.
+- Preserved the [Foundation evidence](FOUNDATION.md) and the original runtime.
+
 ## 0.1.0
 
 First source-only release of Eigenseed Foundation 30M.

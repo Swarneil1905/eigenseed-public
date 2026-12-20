@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story Studio · Eigenseed</title>
+<link rel="icon" href="/seed.svg">
+<style>__CSS__</style>
+
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 2.9v.2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m14 5 5 5m-3-7a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol>
+  <symbol id="i-generate" viewBox="0 0 24 24"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z" fill="currentColor" stroke-width="1"/><path d="M18 2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0H4Zm8-5 5-6"/><circle cx="12" cy="14" r="1.2"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7L12 2Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 5h4m5 0h9M3 12h10m5 0h3M3 19h5m5 0h8"/><circle cx="9.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="10.5" cy="19" r="2.5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.2 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.2m7.8 8h.2M16 8h.2M8 16h.2m3.8-4h.2" stroke-width="2.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-15 0 1 15h10l1-15m-9 0V3h6v3m-5 4v7m4-7v7"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><img src="/seed.svg" width="35" height="35" alt="">Eigenseed</div>
+  <span class="local"><svg aria-hidden="true"><use href="#i-lock"/></svg> Local only</span>
+  <button id="help" class="light"><svg aria-hidden="true"><use href="#i-help"/></svg> Help</button>
+</div></header>
+<main>
+  <div class="hero"><div class="wrap">
+    <h1>Story Studio<span>.</span></h1>
+    <p>Write an opening and let Eigenseed continue the story.</p>
+  </div></div>
+  <div class="wrap grid">
+    <section class="paper card" aria-label="Story editor">
+      <div class="entry">
+        <div class="row"><h2><label for="opening"><svg aria-hidden="true"><use href="#i-pen"/></svg> Story opening</label></h2>
+          <button class="light" id="clear" disabled><svg aria-hidden="true"><use href="#i-trash"/></svg> Clear</button></div>
+        <textarea maxlength="1600" id="opening" dir="auto" placeholder="Once upon a time…" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="notice"></textarea>
+        <div class="row actions">
+          <button class="primary" id="generate" disabled><svg aria-hidden="true"><use href="#i-generate"/></svg> Generate</button>
+          <button class="primary" id="stop" hidden><svg aria-hidden="true"><use href="#i-stop"/></svg> Stop</button>
+          <small id="shortcut">Ctrl + Enter</small><small id="count">0 characters</small>
+        </div>
+        <p id="notice" role="alert" hidden></p>
+      </div>
+      <div class="output">
+        <div class="row"><h2><svg aria-hidden="true"><use href="#i-book"/></svg> <span id="outputTitle">Continuation</span></h2>
+          <button class="light" id="copy" disabled><svg aria-hidden="true"><use href="#i-copy"/></svg> <span>Copy</span></button></div>
+        <div id="empty"><div class="ornament" aria-hidden="true"><svg aria-hidden="true"><use href="#i-generate"/></svg></div><span id="hint">Your continuation will appear here.</span></div>
+        <div id="text" role="region" aria-labelledby="outputTitle" tabindex="0" dir="auto" hidden></div>
+      </div>
+      <div class="metrics" aria-live="polite">
+        <span title="Elapsed time including prompt processing"><svg aria-hidden="true"><use href="#i-clock"/></svg> <span id="time">— s</span></span>
+        <span title="Generated pieces per second including prompt processing"><svg aria-hidden="true"><use href="#i-speed"/></svg> <span id="speed">— tok/s</span></span>
+        <span id="reason"></span>
+      </div>
+    </section>
+    <aside>
+      <div class="model card">
+        <div class="modelRow"><span class="cube"><svg aria-hidden="true"><use href="#i-cube"/></svg></span><div>
+          <h2 id="modelName">D65-W · Story</h2>
+          <div id="status" role="status">Checking files…</div>
+        </div><button id="details" aria-label="Model details" title="Model details"><svg aria-hidden="true"><use href="#i-help"/></svg></button></div>
+        <button id="starter"><span>Try a story opening</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <section class="settings card">
+        <div class="row"><h2><svg aria-hidden="true"><use href="#i-sliders"/></svg> Settings</h2><button id="reset" class="light"><svg aria-hidden="true"><use href="#i-reset"/></svg> Reset</button></div>
+        <fieldset id="controls">
+          <div class="control">
+            <label for="temperature">Temperature</label>
+            <input id="temperature" type="number" min="0" max="2" step=".05" value="0.7" required>
+            <input type="range" aria-label="Temperature slider" min="0" max="2" step=".05" value="0.7">
+          </div>
+          <div class="control">
+            <label for="topP">Top-p</label>
+            <input id="topP" type="number" min=".01" max="1" step=".01" value="0.9" required>
+            <input type="range" aria-label="Top-p slider" min=".01" max="1" step=".01" value="0.9">
+          </div>
+          <div class="control">
+            <label for="length">Max tokens</label>
+            <input id="length" type="number" min="1" max="512" value="256" required>
+            <input type="range" aria-label="Maximum tokens slider" min="1" max="512" value="256">
+          </div>
+          <div class="seed">
+            <label for="seed">Seed</label>
+            <input id="seed" type="number" min="0" max="4294967295" value="4240006657" required>
+            <button id="random" title="Pick a random seed" aria-label="Pick a random seed"><svg aria-hidden="true"><use href="#i-dice"/></svg></button>
+          </div>
+        </fieldset>
+      </section>
+    </aside>
+  </div>
+</main>
+<dialog id="guide" aria-labelledby="heading">
+  <div class="row"><h2 id="heading">Studio help</h2><button aria-label="Close" id="close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <section id="info">
+    <h3>D65-W · Story</h3>
+    <p>Eigenseed Story Studio v0.2.0 includes a 29.5 million parameter English story model and its tokenizer. It checks both files locally before generation. This experimental model can invent details, confuse characters or produce inappropriate text.</p>
+    <h3>Writing a story</h3>
+    <p>Finish the last word of a short opening. Generate continues it once. Stop keeps the text so far. Copy takes just the continuation. Clear removes both texts.</p>
+    <h3>Generation settings</h3>
+    <p>Lower temperature favors likely tokens. Zero selects the most likely allowed token. Lower top-p narrows the choices. Try a new seed for another version.</p>
+    <p>Max tokens counts decisions, including word boundary repair and end of text. Studio stops at the 512-token context limit. Speed includes processing your opening.</p>
+    <h3>Privacy</h3>
+    <p>This page runs locally and sends no requests. It keeps no story history. Close the tab to unload the model.</p>
+  </section>
+</dialog>
+<noscript>Open the extracted HTML in a desktop browser with JavaScript enabled.</noscript>
+<script id="engine" type="application/x-eigenseed">__ENGINE__</script>
+__DATA__
+<script>
+__UI__
+</script>
+</body>
+</html>

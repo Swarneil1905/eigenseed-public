@@ -1,10 +1,16 @@
-# Reproduction record · v0.1.0
+# Reproduction record · v0.2.0
 
-The synthetic checks run from the published source. Inference with learned
-parameters requires a compatible model and tokenizer. The dataset,
-training code and evaluation material are outside this release.
+## Story 30M
 
-## Build
+Use the [quick start](README.md#run-from-source) and the exact [model and tokenizer hashes](MODEL_CARD.md#file-identity). The public release supports independent inference, rebuilding the offline page and numerical checks. The dataset, training code, evaluation prompts and optimizer states are outside this release.
+
+D65-W starts from the terminal Foundation parameters. Fine-tuning ran for 128 updates with a fresh AdamW optimizer. For each ending, the weighted sum of negative log likelihoods used per-ending normalization as described in the [README](README.md#how-it-works). Replay and end markers had unit weight. Total weight redistributed to resolution spans was approximately 7,181 target equivalents, or 6.61% of the total. Every update was clipped. The weighted objective cannot be compared directly to a uniform training loss.
+
+For software checks see [the Studio build](studio/README.md) and [the native runtime](runtime/README.md). The public Python weight test compares cached inference against full computation. On the release pair the largest observed absolute logit difference was 0.00002385 across lengths 7, 127 and 512.
+
+## Foundation pretraining · historical record
+
+The following training and benchmark numbers describe the base model. See the [original Foundation card](FOUNDATION.md).
 
 Native MPS, fallback off, BF16 math and FP32 masters. Seed 0. Unit norm
 scales and normal matrices with standard deviation .02, reduced to .005 for

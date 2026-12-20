@@ -5,14 +5,16 @@ Project-owned source code and documentation are licensed under the
 original notice. The Eigenseed logo identifies this research project and
 is outside the software license. No trademark license is granted.
 
-This release includes code for the Foundation decoder, byte BPE, completion
-boundaries and sampling. No trained model, learned merges or source dataset
-are included.
+## Model files and data
+
+The publisher grants the [MIT License](LICENSE) for the rights they control in the D65-W parameters (model.safetensors) and fitted D37 tokenizer (bpe.json), including the identical embedded payloads in Story Studio. The same grant covers the project-owned Studio code and landscape illustration. The Eigenseed mark remains excluded. Preserve the copyright and permission notices.
 
 Ronen Eldan and Yuanzhi Li, [TinyStories](https://arxiv.org/abs/2305.07759).
 [Publisher data and revision](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64).
 [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/) applies to the source data.
-This release grants no rights to the dataset, weights or fitted tokenizer.
+The source dataset is excluded. The two learned files are distributed as computational results under the project's interpretation of sections 1.11 and 3.5 of the data license. This grant does not relicense source stories or third-party content. The original generator's contractual terms for this corpus have not been independently established. Output similarity screening was limited.
+
+## Dependencies
 
 Dependencies are installed separately. No wheels or third-party runtime libraries are bundled. Retain upstream licenses
 if packaging dependencies in future. See requirements-mac.lock in the source

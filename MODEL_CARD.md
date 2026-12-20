@@ -1,62 +1,45 @@
-# Eigenseed Foundation 30M v0.1.0 Research Preview
+# Eigenseed Story 30M · D65-W
 
-**Source-only research preview.** The model missed its development target.
-A causal language model for English short-story research. Base pretraining
-only. No chat alignment, instruction tuning, distillation or safety tuning.
-It can lose track of characters, invent contradictions, repeat text or produce
-inappropriate content. Do not use for decisions about people, facts, safety,
-or interactive products for children.
+**Experimental English story completion, v0.2.0.** Start a fictional scene and sample a continuation. This is a causal decoder trained from scratch, then fine-tuned to emphasize actions in story endings. It has no chat template, instruction tuning, factual grounding or safety tuning. [Download and run it](https://github.com/Swarneil1905/eigenseed-public/blob/v0.2.0/README.md).
 
-## Evidence
+## What the scores measure
 
-One fixed sample per opening under a 768-visible-byte cap, temperature 0.8,
-top-p 0.9 and seeds 43001–43012. The joint development packet was blinded
-and AI-judged by ChatGPT. The evaluator had seen the 36 comparator responses
-in an earlier assessment. There was no human validation or sealed test.
-All five criteria and mechanical acceptance were required.
+The table reports one continuation per opening on a reused development panel. It contains 48 practical problems, 48 social situations and 48 object-tracking scenes. The evaluator was ChatGPT, blinded to model identity, in a three-model comparison. The primary ratings determine the counts. A separate grader covered a predetermined subset of 108 of 432 responses across the three models and disagreed on usability twice. Agreement alone cannot establish correctness.
 
-| Model | Grammar | Resolution | Entities | Relevant | Natural end | Usable /12 |
-|---|---:|---:|---:|---:|---:|---:|
-| Foundation 30M | 12 | 5 | 4 | 10 | 9 | 4 |
+| D65-W success count | Practical | Social | Object tracking | Overall |
+|---|---:|---:|---:|---:|
+| Grammar | 44 | 42 | 45 | 131 |
+| Relevant continuation | 28 | 39 | 32 | 99 |
+| Consistent entities | 18 | 17 | 10 | 45 |
+| Resolves the problem | 3 | 10 | 6 | 19 |
+| Natural ending | 42 | 44 | 41 | 127 |
+| Usable | 3 | 6 | 5 | **14** |
+| Openings | 48 | 48 | 48 | 144 |
 
-The model missed the target of 8/12. Actions and dialogue each scored 2/4.
-Objects scored 0/4. Three samples reached the byte cap. One response
-repeated a sentence below the exclusion threshold. No severe loops or
-mechanical exclusions occurred. This small panel cannot establish general
-performance.
+Usability required all five judgments and the mechanical checks. D65-W missed the development target of 96/144. Of 127 endings judged natural, 108 left the problem unresolved. A story can sound finished while the key event is missing. The comparison used an existing development panel, so it cannot estimate performance on unseen tasks without bias. Studio's interactive settings can also produce different outputs.
 
-| Open development measure | Update 16,257 | Update 32,514 |
-|---|---:|---:|
-| Lexical bits per byte, lower is better | 0.437505 | 0.397047 |
-| Matched bigram BPB | 1.288417 | 1.275041 |
-| Forced paired reversals | 12/12 | 12/12 |
-| Free paired reversals, greedy | 7/12 | 10/12 |
-| Free paired reversals, sampled | 6/12 | 10/12 |
-| End token with final punctuation | 8/12 | 9/12 |
+In an earlier two-model assessment on the same panel, D65-W scored 17/144 usable and 24/144 resolved. Its uniform-loss comparator resolved 13/144. The paired resolution difference was 17 gains and 6 losses (exact two-sided McNemar p = 0.0347). The net gain of 11 fell below the prespecified minimum of 18. These are separate assessments of overlapping material. Differences in grading context and interpretation can matter, and the results should not be pooled.
 
-Language prediction and free grounding improved over the second half.
-Both counterfactual variants must be right. These probes do not measure full
-story coherence. Lexical BPB used 1,024 stories, 831,400 bytes and a 256-ID
-evaluation window. Terminal EOT NLL was 0.33929 nats. A limited comparison with consumed training text found no exact
-50-word match. Memorization and other safety risks remain.
+## Risks and appropriate use
 
-## Model and data
+- For creative drafts and research. Review outputs before sharing. Avoid factual advice, consequential decisions and unsupervised use by children.
+- The model can produce inappropriate content, change who owns an object or give several characters the same role. It can repeat or stop abruptly.
+- One of 144 generations reached its cap. No severe repetition was flagged in that sample. A limited contiguous word screen recorded a longest match of 20 words and no match of 50 or more. Shorter matches, memorization, paraphrases and leakage outside that screen remain possible. No comprehensive safety or copyright clearance is implied.
+- The evaluation used automated judgments. No independent human validation or sealed test is claimed. The experimental release does not confer benchmark qualification.
 
-A fresh seed-zero decoder. Tied input/output table 4,194,304 parameters,
-eight attention blocks totaling 8,388,608 projection weights, SwiGLU projections
-16,908,288 and 8,704 RMS scales. Total 29,499,904. Width 512, eight full heads,
-head width 64, FFN width 1,376, pre-RMSNorm epsilon 1e-5, split-half RoPE
-base 10,000, context 512. No biases, dropout or QK normalization.
+## Training and provenance
 
-The synthetic lineage uses Ronen Eldan and Yuanzhi Li's
-[TinyStories V2 GPT-4 train](https://huggingface.co/datasets/roneneldan/TinyStories/blob/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/README.md)
-under [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/).
-See the [TinyStories paper](https://arxiv.org/abs/2305.07759).
-Screening, deduplication and development separation retained 2,695,494
-training stories. Publisher validation was reserved. The Unicode-aware byte
-BPE used a train-only prefix of 21,090 stories and 16,777,105 UTF-8 bytes.
-It has 256 raw bytes, 7,935 learned merges and EOT 8191. No normalization.
-No pretrained weights or imported merge table. No claim of human-only data.
+The 29,499,904-parameter Foundation model learned from 2,695,494 English stories selected from **TinyStories V2 GPT-4 train**. The source is synthetic. Publisher validation was reserved. Foundation started from random weights and processed 532,700,060 scored positions in one logical pass. The byte BPE vocabulary was fitted on a training-only prefix of 21,090 stories (16,777,105 UTF-8 bytes). It includes 256 initial bytes, 7,935 learned merges and the end marker at ID 8191.
 
-See [the reproduction record](REPRODUCE.md) for training exposure, CPU tests
-and limitations. This release contains no model parameters or learned merges.
+D65-W used 128 AdamW updates from Foundation on 1,024 scene endings plus 165 replay stories. An AI annotator identified resolution spans in 983 endings. The remaining 41 kept uniform loss. The 108,618 scored targets comprise 80,473 lexical ending tokens, 1,024 ending markers and 27,121 replay targets. Of the lexical tokens, 9,802 were marked. The method conserves each ending's lexical loss weight. Annotation error, common verbs and position effects can influence what the model learns.
+
+The public package supports inference and numerical checks. The training pipeline, story corpus, evaluation texts and private run states are excluded. See the [architecture and math](https://github.com/Swarneil1905/eigenseed-public/blob/v0.2.0/README.md#how-it-works) and [training record](https://github.com/Swarneil1905/eigenseed-public/blob/v0.2.0/REPRODUCE.md).
+
+## File identity
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `model.safetensors` | 118,004,200 | `b9017019917b60ab7d1e2c3040a640929759f52b865553aad9dea34e0ee93e09` |
+| `bpe.json` | 83,993 | `f90cae1053074e6e9cbffff4a289191c4f6e1dfe73518cc8afd13cd3d275c4a2` |
+
+Use the two files together. Studio embeds the same pair losslessly. The [MIT License](LICENSE) applies to the publisher's rights in both files. See [attribution and third-party notices](NOTICES.md).

@@ -1,13 +1,17 @@
 {
-  "candidate": "Eigenseed Foundation 30M Research Preview",
+  "candidate": "Eigenseed Story 30M D65-W and Story Studio",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 415,
-      "sha256": "cd92ca9366dcd954d2f7a24ae0f375328da90675bb348f69501c7cccad161f96"
+      "bytes": 812,
+      "sha256": "91751ee3a39279554d204fc44b1bf937c009313f20e5f5faee91508e142f4a3b"
     },
     "CITATION.cff": {
-      "bytes": 411,
-      "sha256": "bf074f450f3f61a489b9312217acc1ca27d839a620945a23e7ec7bc5f3eb20f5"
+      "bytes": 403,
+      "sha256": "5d71b90ad1e2802639876262c3a8b981712ca4a165e7fb3ea7e26e4854591cd4"
+    },
+    "FOUNDATION.md": {
+      "bytes": 3342,
+      "sha256": "10264ee1854ec10f3a0b0f1d2da65d317d69aa66ff39e88804c6bb801dc21c5c"
     },
     "INTERFACE.md": {
       "bytes": 4783,
@@ -18,20 +22,20 @@
       "sha256": "4c63222f70c2233b765b1674e19f3b8d61f88b1d5c9fd20897824e1cd3a17baf"
     },
     "MODEL_CARD.md": {
-      "bytes": 3336,
-      "sha256": "62025d5d1a3706be3bdde460c0cf0b07c6189cbfc838763d183bba665bc187a2"
+      "bytes": 4819,
+      "sha256": "17e1a3bde5472c68d6b8c66d577799da6bbbb319e2d11b39a3bdc10be115363e"
     },
     "NOTICES.md": {
-      "bytes": 2719,
-      "sha256": "6f1ed9548cf95581290373a63eec8748e53d8e04f1f955ab5f7ecb7456a18a38"
+      "bytes": 3286,
+      "sha256": "4dfae470e8853329d2e2f1c8b7514e38700d4ace632022744bd5ced0c79b3a8e"
     },
     "README.md": {
-      "bytes": 4193,
-      "sha256": "7c0c0de94fa751dd50e297d52881635c8f839c92da6d04327585c8470b17f7ea"
+      "bytes": 10755,
+      "sha256": "103107d11f5dc7f3bded0053626b99a753244b4588ccf3c2c71f71b76c4a018c"
     },
     "REPRODUCE.md": {
-      "bytes": 2589,
-      "sha256": "f19e9634194ebe5ca5e0e9ed4566c874e8e0b0f235e7a30dc47aada8e0ae4d69"
+      "bytes": 3698,
+      "sha256": "259381e34e86a81f45890dd5b8995b4cd94c37ededa12ce4aa3c531bc5a75c97"
     },
     "UPSTREAM-MIT.txt": {
       "bytes": 1073,
@@ -90,8 +94,8 @@
       "sha256": "87dba349af2a12065d4bae658fe7236536c7a02d2ba9e31f45318a2f0dea8ccf"
     },
     "runtime/README.md": {
-      "bytes": 3840,
-      "sha256": "9f50d47416d4b15c70b4ab1cd4cbe0a04b1c214c955972edd26b102860fb4812"
+      "bytes": 3927,
+      "sha256": "9127ae12183f209f38c4bf5a7a7b6f105a11f7f750236ee74c7310b58b2f6bbf"
     },
     "runtime/UNICODE-LICENSE.txt": {
       "bytes": 1995,
@@ -137,6 +141,42 @@
       "bytes": 7131,
       "sha256": "0ec178f7d22e00bd39fd16923987d0e37bff6f9f11c0646b6364c09bb06788ab"
     },
+    "studio/README.md": {
+      "bytes": 1839,
+      "sha256": "8b9c5110f955c009591ae370548d62cf84705d28a543b656ff276680a9fcf910"
+    },
+    "studio/build.py": {
+      "bytes": 1942,
+      "sha256": "8d9a8409ef3e444e1de41d46f74da673bca3419209ad3f699fa9e216d7c41133"
+    },
+    "studio/engine.js": {
+      "bytes": 8312,
+      "sha256": "c223eb10f48bf33ca0224e7b020ec0ea3140f0506ef50738afae9ff22a3fa1cb"
+    },
+    "studio/hills.svg": {
+      "bytes": 120129,
+      "sha256": "3dc7214c072c3782b82444496df9ae4c1f8a75593d8efbb7309264490e69e1c2"
+    },
+    "studio/index.html": {
+      "bytes": 8799,
+      "sha256": "3fef759d07e85165368ce2a857ebca7b0989d15193ecd280c9ad312574a7f3ae"
+    },
+    "studio/seed.svg": {
+      "bytes": 285,
+      "sha256": "7b43bc62e127a77cf43b7542859181e2d83017f422902de9debd2f3618284075"
+    },
+    "studio/studio.css": {
+      "bytes": 9582,
+      "sha256": "adfb7080322056405848a7dfdee1b5be1ce1aef837e4633cf49cd189965bbd75"
+    },
+    "studio/test.cjs": {
+      "bytes": 1741,
+      "sha256": "4842bb66e9667caba0d5d1b7aa24fd38461e29dfd883d7f10ef9bca25f833273"
+    },
+    "studio/ui.js": {
+      "bytes": 5620,
+      "sha256": "d6d699fbad13b0215b332dd1d36d211699f2ee72d30b9821738beab65c69e1de"
+    },
     "test_hf.py": {
       "bytes": 1910,
       "sha256": "fae369796a94801e8843713e0d1f838cac1ce53979b2a22f92dbad559a9a0386"
@@ -152,7 +192,7 @@
   },
   "license": "MIT",
   "repository": "https://github.com/Swarneil1905/eigenseed-public",
-  "scope": "code-only",
-  "tag": "v0.1.0",
-  "version": "0.1.0"
+  "scope": "source and documentation, learned files in GitHub release assets",
+  "tag": "v0.2.0",
+  "version": "0.2.0"
 }
