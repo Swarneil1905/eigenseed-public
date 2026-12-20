@@ -30,8 +30,8 @@
       "sha256": "4dfae470e8853329d2e2f1c8b7514e38700d4ace632022744bd5ced0c79b3a8e"
     },
     "README.md": {
-      "bytes": 10755,
-      "sha256": "103107d11f5dc7f3bded0053626b99a753244b4588ccf3c2c71f71b76c4a018c"
+      "bytes": 14164,
+      "sha256": "9adf97e4ec7cd1c219b23be98d8ee043137e1d142b07974cb988dd330b446a4b"
     },
     "REPRODUCE.md": {
       "bytes": 3698,
@@ -72,6 +72,42 @@
     "generate.py": {
       "bytes": 893,
       "sha256": "bc1e831e8c3c0d5266693b694ace672bacd0309e7984d643c78f42575473b404"
+    },
+    "metrics/README.md": {
+      "bytes": 4284,
+      "sha256": "ee02c12eb713de943d226a7b9547e01eeda5709483948beff844db78f7ee9042"
+    },
+    "metrics/charts.py": {
+      "bytes": 7702,
+      "sha256": "5206650c6f11acc08375e5f06b8d943080b3c6e4d7d832fe1d82280ff7f3e254"
+    },
+    "metrics/development.csv": {
+      "bytes": 338,
+      "sha256": "7266c4525bb93dac90facc840c93f3d184e5395eaf2950d7d85498d3b7f621c4"
+    },
+    "metrics/prediction.svg": {
+      "bytes": 4009,
+      "sha256": "47743a69af62e6a447faea8ed781a97776ef86e9d0cc8afb2d75fc47d6d725da"
+    },
+    "metrics/retention.svg": {
+      "bytes": 5020,
+      "sha256": "df887c1f42a09f5eefea6101491549c9bad8bb0bb6d58f92d9c68403e18a287d"
+    },
+    "metrics/stories.csv": {
+      "bytes": 151,
+      "sha256": "6d884915e5c906b881150744ff8c6a0c4de874f7c94e3a946e60539983771c2b"
+    },
+    "metrics/stories.svg": {
+      "bytes": 4319,
+      "sha256": "3743229b1ebf29c527c076234a5251dd35ba1c451afdb88377dbc7e4bd02cdca"
+    },
+    "metrics/training.csv": {
+      "bytes": 9251,
+      "sha256": "35a03e5f7635b831fc2bec12e20a720fcc0fc2f22d61ac0441b92c57fad9ae93"
+    },
+    "metrics/training.svg": {
+      "bytes": 10039,
+      "sha256": "bb95eaeac895c77b452074a69764dcb183f22f8b6b965f9400b392cff7a96181"
     },
     "modeling_eigenseed.py": {
       "bytes": 5394,

@@ -1,0 +1,3 @@
+model,lexical_bpb,mean_nll,end_nll,preferred_end,forced_pairs,greedy_pairs,fixed_pairs,sampled_pairs,sampled_correct,sampled_omitted,sampled_contradicted,sampled_end,sampled_cap
+Foundation,0.397046705,1.116517539,0.339288998,1024,12,10,10,281,656,111,1,328,440
+D65-W,0.405013774,1.138500337,0.261705486,1024,12,10,8,279,649,114,5,574,194

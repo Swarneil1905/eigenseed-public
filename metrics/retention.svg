@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="379" viewBox="0 0 920 379" role="img" aria-labelledby="title desc">
+<title id="title">What happens when a story fact changes?</title><desc id="desc">Each pair needs two correct answers. Bars show the share that passed in each test.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}.bg{fill:#f8f7f3}.s-bg{stroke:#f8f7f3}.ink{fill:#172e46}.s-ink{stroke:#172e46}.muted{fill:#485e72}.s-muted{stroke:#485e72}.track{fill:#dfe5e7}.s-track{stroke:#dfe5e7}.base{fill:#426580}.s-base{stroke:#426580}.story{fill:#b84120}.s-story{stroke:#b84120}.good{fill:#18776d}.s-good{stroke:#18776d}.grid{fill:#ced9dd}.s-grid{stroke:#ced9dd}@media(prefers-color-scheme:dark){.bg{fill:#142438}.s-bg{stroke:#142438}.ink{fill:#f2f5f8}.s-ink{stroke:#f2f5f8}.muted{fill:#b9cadb}.s-muted{stroke:#b9cadb}.track{fill:#2c4057}.s-track{stroke:#2c4057}.base{fill:#9abdd7}.s-base{stroke:#9abdd7}.story{fill:#ff9369}.s-story{stroke:#ff9369}.good{fill:#63d2bf}.s-good{stroke:#63d2bf}.grid{fill:#384e64}.s-grid{stroke:#384e64}}</style>
+<rect x="0" y="0" width="920.00" height="379" rx="16" class="bg"/>
+<rect x="32" y="27" width="5.00" height="26" rx="2" class="story"/>
+<text x="50" y="49" font-size="26" class="ink" font-weight="700" text-anchor="start">What happens when a story fact changes?</text>
+<text x="32" y="80" font-size="17" class="muted" font-weight="400" text-anchor="start">Each pair needs two correct answers. Bars show the share that passed in each test.</text>
+<rect x="267" y="108" width="12.00" height="12" rx="3" class="base"/>
+<text x="288" y="121" font-size="19" class="base" font-weight="700" text-anchor="start">Foundation</text>
+<rect x="593" y="108" width="12.00" height="12" rx="3" class="story"/>
+<text x="614" y="121" font-size="19" class="story" font-weight="700" text-anchor="start">D65-W</text>
+<text x="32" y="165" font-size="18" class="ink" font-weight="400" text-anchor="start">Forced choice</text>
+<rect x="267" y="152" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="267" y="152" width="190.00" height="14" rx="7.0" class="base"/>
+<text x="559" y="165" font-size="18" class="base" font-weight="700" text-anchor="end">12 / 12</text>
+<rect x="593" y="152" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="593" y="152" width="190.00" height="14" rx="7.0" class="story"/>
+<text x="885" y="165" font-size="18" class="story" font-weight="700" text-anchor="end">12 / 12</text>
+<text x="32" y="205" font-size="18" class="ink" font-weight="400" text-anchor="start">Greedy generation</text>
+<rect x="267" y="192" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="267" y="192" width="158.33" height="14" rx="7.0" class="base"/>
+<text x="559" y="205" font-size="18" class="base" font-weight="700" text-anchor="end">10 / 12</text>
+<rect x="593" y="192" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="593" y="192" width="158.33" height="14" rx="7.0" class="story"/>
+<text x="885" y="205" font-size="18" class="story" font-weight="700" text-anchor="end">10 / 12</text>
+<text x="32" y="245" font-size="18" class="ink" font-weight="400" text-anchor="start">One fixed seed suite</text>
+<rect x="267" y="232" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="267" y="232" width="158.33" height="14" rx="7.0" class="base"/>
+<text x="559" y="245" font-size="18" class="base" font-weight="700" text-anchor="end">10 / 12</text>
+<rect x="593" y="232" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="593" y="232" width="126.67" height="14" rx="7.0" class="story"/>
+<text x="885" y="245" font-size="18" class="story" font-weight="700" text-anchor="end">8 / 12</text>
+<text x="32" y="285" font-size="18" class="ink" font-weight="400" text-anchor="start">All 32 seed suites</text>
+<rect x="267" y="272" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="267" y="272" width="139.04" height="14" rx="7.0" class="base"/>
+<text x="559" y="285" font-size="18" class="base" font-weight="700" text-anchor="end">281 / 384</text>
+<rect x="593" y="272" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="593" y="272" width="138.05" height="14" rx="7.0" class="story"/>
+<text x="885" y="285" font-size="18" class="story" font-weight="700" text-anchor="end">279 / 384</text>
+<rect x="32" y="308" width="856.00" height="1" rx="0" class="grid"/>
+<text x="32" y="345" font-size="18" class="ink" font-weight="400" text-anchor="start">End token reached</text>
+<rect x="267" y="332" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="267" y="332" width="81.15" height="14" rx="7.0" class="base"/>
+<text x="559" y="345" font-size="18" class="base" font-weight="700" text-anchor="end">328 / 768</text>
+<rect x="593" y="332" width="190.00" height="14" rx="7.0" class="track"/>
+<rect x="593" y="332" width="142.01" height="14" rx="7.0" class="story"/>
+<text x="885" y="345" font-size="18" class="story" font-weight="700" text-anchor="end">574 / 768</text>
+</svg>

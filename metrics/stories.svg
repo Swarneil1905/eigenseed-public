@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="401" viewBox="0 0 920 401" role="img" aria-labelledby="title desc">
+<title id="title">How often did the story work?</title><desc id="desc">D65-W  /  One continuation per opening  /  144 blinded, AI-graded stories</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}.bg{fill:#f8f7f3}.s-bg{stroke:#f8f7f3}.ink{fill:#172e46}.s-ink{stroke:#172e46}.muted{fill:#485e72}.s-muted{stroke:#485e72}.track{fill:#dfe5e7}.s-track{stroke:#dfe5e7}.base{fill:#426580}.s-base{stroke:#426580}.story{fill:#b84120}.s-story{stroke:#b84120}.good{fill:#18776d}.s-good{stroke:#18776d}.grid{fill:#ced9dd}.s-grid{stroke:#ced9dd}@media(prefers-color-scheme:dark){.bg{fill:#142438}.s-bg{stroke:#142438}.ink{fill:#f2f5f8}.s-ink{stroke:#f2f5f8}.muted{fill:#b9cadb}.s-muted{stroke:#b9cadb}.track{fill:#2c4057}.s-track{stroke:#2c4057}.base{fill:#9abdd7}.s-base{stroke:#9abdd7}.story{fill:#ff9369}.s-story{stroke:#ff9369}.good{fill:#63d2bf}.s-good{stroke:#63d2bf}.grid{fill:#384e64}.s-grid{stroke:#384e64}}</style>
+<rect x="0" y="0" width="920.00" height="401" rx="16" class="bg"/>
+<rect x="32" y="27" width="5.00" height="26" rx="2" class="story"/>
+<text x="50" y="49" font-size="26" class="ink" font-weight="700" text-anchor="start">How often did the story work?</text>
+<text x="32" y="80" font-size="17" class="muted" font-weight="400" text-anchor="start">D65-W  /  One continuation per opening  /  144 blinded, AI-graded stories</text>
+<text x="32" y="126" font-size="19" class="ink" font-weight="400" text-anchor="start">Grammar</text>
+<rect x="241" y="111" width="423.00" height="18" rx="9.0" class="track"/>
+<rect x="241" y="111" width="384.81" height="18" rx="9.0" class="good"/>
+<text x="778" y="126" font-size="18" class="muted" font-weight="400" text-anchor="end">131 / 144</text>
+<text x="888" y="127" font-size="21" class="good" font-weight="700" text-anchor="end">91.0%</text>
+<text x="32" y="169" font-size="19" class="ink" font-weight="400" text-anchor="start">Natural ending</text>
+<rect x="241" y="154" width="423.00" height="18" rx="9.0" class="track"/>
+<rect x="241" y="154" width="373.06" height="18" rx="9.0" class="good"/>
+<text x="778" y="169" font-size="18" class="muted" font-weight="400" text-anchor="end">127 / 144</text>
+<text x="888" y="170" font-size="21" class="good" font-weight="700" text-anchor="end">88.2%</text>
+<text x="32" y="212" font-size="19" class="ink" font-weight="400" text-anchor="start">Relevance</text>
+<rect x="241" y="197" width="423.00" height="18" rx="9.0" class="track"/>
+<rect x="241" y="197" width="290.81" height="18" rx="9.0" class="good"/>
+<text x="778" y="212" font-size="18" class="muted" font-weight="400" text-anchor="end">99 / 144</text>
+<text x="888" y="213" font-size="21" class="good" font-weight="700" text-anchor="end">68.8%</text>
+<text x="32" y="255" font-size="19" class="ink" font-weight="400" text-anchor="start">Entity consistency</text>
+<rect x="241" y="240" width="423.00" height="18" rx="9.0" class="track"/>
+<rect x="241" y="240" width="132.19" height="18" rx="9.0" class="good"/>
+<text x="778" y="255" font-size="18" class="muted" font-weight="400" text-anchor="end">45 / 144</text>
+<text x="888" y="256" font-size="21" class="good" font-weight="700" text-anchor="end">31.3%</text>
+<text x="32" y="298" font-size="19" class="ink" font-weight="400" text-anchor="start">Problem resolution</text>
+<rect x="241" y="283" width="423.00" height="18" rx="9.0" class="track"/>
+<rect x="241" y="283" width="55.81" height="18" rx="9.0" class="good"/>
+<text x="778" y="298" font-size="18" class="muted" font-weight="400" text-anchor="end">19 / 144</text>
+<text x="888" y="299" font-size="21" class="good" font-weight="700" text-anchor="end">13.2%</text>
+<rect x="32" y="321" width="856.00" height="1" rx="0" class="grid"/>
+<text x="32" y="358" font-size="19" class="ink" font-weight="700" text-anchor="start">All criteria</text>
+<rect x="241" y="343" width="423.00" height="18" rx="9.0" class="track"/>
+<rect x="241" y="343" width="41.12" height="18" rx="9.0" class="story"/>
+<text x="778" y="358" font-size="18" class="muted" font-weight="400" text-anchor="end">14 / 144</text>
+<text x="888" y="359" font-size="21" class="story" font-weight="700" text-anchor="end">9.7%</text>
+</svg>

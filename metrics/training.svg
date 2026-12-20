@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="410" viewBox="0 0 920 410" role="img" aria-labelledby="title desc">
+<title id="title">Training loss across two stages</title><desc id="desc">Each point averages a window of updates, weighted by target count. The scales differ.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}.bg{fill:#f8f7f3}.s-bg{stroke:#f8f7f3}.ink{fill:#172e46}.s-ink{stroke:#172e46}.muted{fill:#485e72}.s-muted{stroke:#485e72}.track{fill:#dfe5e7}.s-track{stroke:#dfe5e7}.base{fill:#426580}.s-base{stroke:#426580}.story{fill:#b84120}.s-story{stroke:#b84120}.good{fill:#18776d}.s-good{stroke:#18776d}.grid{fill:#ced9dd}.s-grid{stroke:#ced9dd}@media(prefers-color-scheme:dark){.bg{fill:#142438}.s-bg{stroke:#142438}.ink{fill:#f2f5f8}.s-ink{stroke:#f2f5f8}.muted{fill:#b9cadb}.s-muted{stroke:#b9cadb}.track{fill:#2c4057}.s-track{stroke:#2c4057}.base{fill:#9abdd7}.s-base{stroke:#9abdd7}.story{fill:#ff9369}.s-story{stroke:#ff9369}.good{fill:#63d2bf}.s-good{stroke:#63d2bf}.grid{fill:#384e64}.s-grid{stroke:#384e64}}</style>
+<rect x="0" y="0" width="920.00" height="410" rx="16" class="bg"/>
+<rect x="32" y="27" width="5.00" height="26" rx="2" class="story"/>
+<text x="50" y="49" font-size="26" class="ink" font-weight="700" text-anchor="start">Training loss across two stages</text>
+<text x="32" y="80" font-size="17" class="muted" font-weight="400" text-anchor="start">Each point averages a window of updates, weighted by target count. The scales differ.</text>
+<text x="32" y="125" font-size="20" class="base" font-weight="700" text-anchor="start">Foundation  /  next-token loss</text>
+<text x="32" y="152" font-size="16" class="muted" font-weight="400" text-anchor="start">1.3590 nats per target  ·  532,700,060 targets</text>
+<text x="68" y="321.0" font-size="15" class="muted" font-weight="400" text-anchor="end">1</text>
+<rect x="78" y="316.0" width="336.00" height="1" rx="0" class="grid"/>
+<text x="68" y="293.8" font-size="15" class="muted" font-weight="400" text-anchor="end">2</text>
+<rect x="78" y="288.8" width="336.00" height="1" rx="0" class="grid"/>
+<text x="68" y="266.6" font-size="15" class="muted" font-weight="400" text-anchor="end">3</text>
+<rect x="78" y="261.6" width="336.00" height="1" rx="0" class="grid"/>
+<text x="68" y="239.4" font-size="15" class="muted" font-weight="400" text-anchor="end">4</text>
+<rect x="78" y="234.4" width="336.00" height="1" rx="0" class="grid"/>
+<text x="68" y="212.2" font-size="15" class="muted" font-weight="400" text-anchor="end">5</text>
+<rect x="78" y="207.2" width="336.00" height="1" rx="0" class="grid"/>
+<text x="68" y="185.0" font-size="15" class="muted" font-weight="400" text-anchor="end">6</text>
+<rect x="78" y="180.0" width="336.00" height="1" rx="0" class="grid"/>
+<text x="78.0" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">128</text>
+<text x="162.12" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">512</text>
+<text x="246.24" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">2,048</text>
+<text x="330.35" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">8,192</text>
+<text x="414.0" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">32,514</text>
+<polyline points="78.00,184.15 120.06,255.28 144.66,271.77 162.12,279.50 175.66,284.26 186.72,287.21 196.07,289.43 204.18,291.33 211.32,292.79 217.72,293.52 223.50,294.75 228.78,295.52 233.64,296.02 238.13,296.97 242.32,297.34 246.24,297.84 249.91,298.36 253.38,298.58 256.66,299.05 259.78,299.37 262.74,299.49 265.56,299.87 268.26,300.17 270.84,300.47 273.32,300.66 275.70,300.92 277.99,301.04 280.19,301.05 282.32,301.57 284.38,301.49 286.37,301.94 288.30,302.03 290.16,302.15 291.97,302.43 293.73,302.56 295.44,302.60 297.10,302.93 298.72,302.88 300.30,303.17 301.84,303.27 303.33,303.35 304.80,303.33 306.22,303.56 307.62,303.44 308.98,303.67 310.32,303.94 311.62,304.13 312.90,303.99 314.15,304.35 315.38,304.29 316.58,304.37 317.75,304.40 318.91,304.58 320.04,304.52 321.16,304.66 322.25,304.81 323.33,304.75 324.38,305.10 325.42,304.86 326.44,305.14 327.44,304.94 328.43,305.27 329.40,305.14 330.35,305.41 331.29,305.19 332.22,305.55 333.13,305.47 334.03,305.48 334.92,305.47 335.79,305.64 336.65,305.65 337.50,305.82 338.34,306.00 339.16,305.90 339.98,306.00 340.78,306.09 341.57,306.15 342.36,306.01 343.13,306.10 343.89,306.28 344.65,306.35 345.39,306.21 346.13,306.47 346.85,306.48 347.57,306.58 348.28,306.61 348.98,306.77 349.68,306.77 350.36,306.69 351.04,306.73 351.71,306.77 352.37,306.99 353.03,306.95 353.68,306.91 354.32,307.10 354.96,306.95 355.59,307.31 356.21,307.14 356.82,307.37 357.43,307.15 358.04,307.29 358.64,307.17 359.23,307.38 359.81,307.35 360.39,307.36 360.97,307.37 361.54,307.67 362.10,307.54 362.66,307.72 363.22,307.61 363.77,307.53 364.31,307.70 364.85,307.77 365.38,307.79 365.91,307.89 366.44,307.96 366.96,307.73 367.48,308.04 367.99,308.11 368.50,308.06 369.00,307.95 369.50,308.10 370.00,308.31 370.49,308.33 370.97,308.51 371.46,308.38 371.94,308.39 372.41,308.35 372.89,308.44 373.35,308.50 373.82,308.44 374.28,308.58 374.74,308.58 375.19,308.45 375.64,308.61 376.09,308.57 376.54,308.76 376.98,308.83 377.42,308.72 377.85,308.93 378.28,308.95 378.71,308.89 379.14,309.03 379.56,308.89 379.98,308.73 380.40,308.98 380.81,309.08 381.22,309.26 381.63,309.29 382.04,309.08 382.44,309.30 382.84,309.20 383.24,309.35 383.63,309.38 384.03,309.41 384.42,309.33 384.80,309.38 385.19,309.34 385.57,309.54 385.95,309.54 386.33,309.68 386.71,309.65 387.08,309.61 387.45,309.84 387.82,309.61 388.19,309.63 388.55,309.67 388.91,309.88 389.27,309.61 389.63,309.88 389.99,309.90 390.34,310.00 390.69,310.01 391.04,309.84 391.39,309.98 391.74,309.95 392.08,310.08 392.42,310.09 392.76,310.06 393.10,310.19 393.44,309.95 393.77,310.14 394.10,310.15 394.43,310.10 394.76,310.35 395.09,310.38 395.42,310.35 395.74,310.20 396.06,310.40 396.38,310.44 396.70,310.31 397.02,310.55 397.33,310.53 397.64,310.49 397.96,310.50 398.27,310.50 398.58,310.57 398.88,310.71 399.19,310.71 399.49,310.58 399.80,310.76 400.10,310.79 400.40,310.70 400.69,310.74 400.99,310.73 401.29,310.85 401.58,310.76 401.87,310.84 402.16,310.89 402.45,310.85 402.74,310.84 403.03,310.76 403.31,311.01 403.60,310.81 403.88,310.94 404.16,311.02 404.44,311.06 404.72,310.92 405.00,311.15 405.28,311.09 405.55,310.99 405.83,311.04 406.10,311.01 406.37,311.24 406.64,311.15 406.91,311.17 407.18,311.12 407.44,311.06 407.71,311.01 407.97,311.22 408.24,311.34 408.50,311.29 408.76,311.30 409.02,311.17 409.28,311.28 409.54,311.25 409.79,311.24 410.05,311.32 410.30,311.33 410.56,311.37 410.81,311.28 411.06,311.29 411.31,311.37 411.56,311.19 411.81,311.50 412.05,311.31 412.30,311.46 412.55,311.42 412.79,311.41 413.03,311.55 413.28,311.38 413.52,311.50 413.76,311.46 414.00,311.36 414.00,311.48" fill="none" class="s-base" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78.00" cy="184.15" r="4" class="base"/>
+<circle cx="414.00" cy="311.48" r="4" class="base"/>
+<text x="246" y="380" font-size="16" class="muted" font-weight="400" text-anchor="middle">Update · logarithmic scale</text>
+<text x="482" y="125" font-size="20" class="story" font-weight="700" text-anchor="start">D65-W  /  weighted loss</text>
+<text x="482" y="152" font-size="16" class="muted" font-weight="400" text-anchor="start">0.9335 nats per target  ·  108,618 targets</text>
+<text x="518" y="321.0" font-size="15" class="muted" font-weight="400" text-anchor="end">0.85</text>
+<rect x="528" y="316.0" width="336.00" height="1" rx="0" class="grid"/>
+<text x="518" y="275.67" font-size="15" class="muted" font-weight="400" text-anchor="end">0.90</text>
+<rect x="528" y="270.67" width="336.00" height="1" rx="0" class="grid"/>
+<text x="518" y="230.33" font-size="15" class="muted" font-weight="400" text-anchor="end">0.95</text>
+<rect x="528" y="225.33" width="336.00" height="1" rx="0" class="grid"/>
+<text x="518" y="185.0" font-size="15" class="muted" font-weight="400" text-anchor="end">1.00</text>
+<rect x="528" y="180.0" width="336.00" height="1" rx="0" class="grid"/>
+<text x="528.0" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">8</text>
+<text x="595.2" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">32</text>
+<text x="684.8" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">64</text>
+<text x="774.4" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">96</text>
+<text x="864.0" y="343" font-size="15" class="muted" font-weight="400" text-anchor="middle">128</text>
+<polyline points="528.00,186.91 550.40,195.03 572.80,197.25 595.20,231.70 617.60,281.62 640.00,260.37 662.40,261.32 684.80,266.73 707.20,232.38 729.60,240.17 752.00,265.54 774.40,280.67 796.80,262.02 819.20,220.55 841.60,277.08 864.00,209.70" fill="none" class="s-story" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="528.00" cy="186.91" r="4" class="story"/>
+<circle cx="550.40" cy="195.03" r="4" class="story"/>
+<circle cx="572.80" cy="197.25" r="4" class="story"/>
+<circle cx="595.20" cy="231.70" r="4" class="story"/>
+<circle cx="617.60" cy="281.62" r="4" class="story"/>
+<circle cx="640.00" cy="260.37" r="4" class="story"/>
+<circle cx="662.40" cy="261.32" r="4" class="story"/>
+<circle cx="684.80" cy="266.73" r="4" class="story"/>
+<circle cx="707.20" cy="232.38" r="4" class="story"/>
+<circle cx="729.60" cy="240.17" r="4" class="story"/>
+<circle cx="752.00" cy="265.54" r="4" class="story"/>
+<circle cx="774.40" cy="280.67" r="4" class="story"/>
+<circle cx="796.80" cy="262.02" r="4" class="story"/>
+<circle cx="819.20" cy="220.55" r="4" class="story"/>
+<circle cx="841.60" cy="277.08" r="4" class="story"/>
+<circle cx="864.00" cy="209.70" r="4" class="story"/>
+<text x="696" y="380" font-size="16" class="muted" font-weight="400" text-anchor="middle">Update · linear scale</text>
+</svg>
