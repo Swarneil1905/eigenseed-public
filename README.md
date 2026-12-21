@@ -4,7 +4,9 @@
 
 # Eigenseed Story 30M
 
-**Write the first line of a story. Eigenseed continues it offline in your browser.** Story Studio runs on your CPU. You don’t need a GPU, a Python installation or an account.
+**[Try Story Studio in your browser](https://swarneil1905.github.io/eigenseed-public/)** &nbsp; · &nbsp; [Open on Hugging Face Spaces](https://huggingface.co/spaces/Swarneil19/Eigenseed-Story-Studio) &nbsp; · &nbsp; [Watch the 22-second demo](https://swarneil1905.github.io/eigenseed-public/story-demo.mp4)
+
+**Write the first line of a story. Eigenseed continues it on your CPU.** You don’t need a GPU, a Python installation or an account.
 
 Eigenseed Story 30M is an experimental English language model with **29.5 million parameters**, trained from scratch on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories). You can [explore the math](#how-it-works), [compare the Python and C++ implementations](#run-from-source) or [inspect the weights on Hugging Face](https://huggingface.co/Swarneil19/Eigenseed-Story-30M).
 
@@ -16,11 +18,13 @@ Eigenseed Story 30M is an experimental English language model with **29.5 millio
 
 ## Write your first story
 
-1. Download **Story Studio** above and extract the ZIP. The model is already inside.
-2. Open **Story Studio.html** in a current desktop browser. Wait for **Verified locally**.
-3. Click **Try a story opening** or type a few sentences. Click **Generate**. Use the dice beside **Seed** for another version.
+1. Open [Story Studio](https://swarneil1905.github.io/eigenseed-public/) and type a few sentences or click **Try a story opening**.
+2. Click **Generate**. The first run downloads and verifies about 118 MB of model files from Hugging Face. Your browser may cache them for your next visit.
+3. Read the continuation, then click the dice beside **Seed** and generate another version.
 
-Story Studio makes no network requests. Your browser needs JavaScript, Web Crypto and local workers. If your browser restricts local pages, [run the native program](#run-from-source).
+Your opening and the generated text stay in your browser. The [demo video](https://swarneil1905.github.io/eigenseed-public/story-demo.mp4) replays the first paragraph of a local run, slowed for reading.
+
+**For fully offline use**, extract the Story Studio ZIP and open **Story Studio.html** in a desktop browser. The ZIP includes the model. This version makes no network requests. Both versions need JavaScript, Web Crypto and local workers. If your browser restricts local pages, [run the native program](#run-from-source).
 
 ### Try a small experiment
 
