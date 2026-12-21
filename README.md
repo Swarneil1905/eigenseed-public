@@ -4,9 +4,13 @@
 
 # Eigenseed Story 30M
 
-**Give it the first line of a story. It writes what comes next on your computer.** Eigenseed is a 29.5 million parameter English language model trained from scratch on short stories. This experimental release includes the D65-W weights, the matching tokenizer and an offline writing app.
+**Write the first line of a story. Eigenseed continues it offline in your browser.** Story Studio runs on your CPU. You don’t need a GPU, a Python installation or an account.
+
+Eigenseed Story 30M is an experimental English language model with **29.5 million parameters**, trained from scratch on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories). You can [explore the math](#how-it-works), [compare the Python and C++ implementations](#run-from-source) or [inspect the weights on Hugging Face](https://huggingface.co/Swarneil19/Eigenseed-Story-30M).
 
 **[Download Story Studio · 118 MB ZIP](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-Story-Studio-v0.2.0.zip)** &nbsp; · &nbsp; **[Download weights + tokenizer · 110 MB ZIP](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-D65-W-v0.2.0.zip)** &nbsp; · &nbsp; [Checksums](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/SHA256SUMS.txt)
+
+[Benchmarks](#benchmarks) · [Training curves](#training-curves) · [Model card](MODEL_CARD.md) · [Release notes](https://github.com/Swarneil1905/eigenseed-public/releases/tag/v0.2.0)
 
 <img src="studio/hills.svg" width="100%" alt="An orange sunset over a mountain lake and a cabin among the trees">
 
@@ -16,19 +20,21 @@
 2. Open **Story Studio.html** in a current desktop browser. Wait for **Verified locally**.
 3. Click **Try a story opening** or type a few sentences. Click **Generate**. Use the dice beside **Seed** for another version.
 
-After download, generation works offline. The page runs on your CPU, makes no network requests and needs no account, Python installation or GPU. It requires JavaScript, Web Crypto and local workers. If your browser restricts local pages, [run the native program](#run-from-source).
+Story Studio makes no network requests. Your browser needs JavaScript, Web Crypto and local workers. If your browser restricts local pages, [run the native program](#run-from-source).
+
+### Try a small experiment
 
 > **Opening**<br>
 > Once upon a time, there was a little dragon who was afraid of fire.
 >
-> **D65-W, first paragraph**<br>
+> **First paragraph from the released model (D65-W)**<br>
 > One day, he decided to go for a walk in the forest. As he was walking, he saw a big, white smoke coming from a house. He was scared, but he wanted to see what was inside.
 
-The dragon goes on to help a lost girl find her way home. The ending says he has overcome his fear, though he never has to face a fire. That gap is typical of what to watch for in a draft.
+The dragon goes on to help a lost girl find her way home. The ending says he has overcome his fear, though he never has to face a fire.
 
 To try this example, use temperature **0.7**, top-p **0.9**, maximum **256** tokens and seed **4240006657**. Different engines can produce different text.
 
-[Benchmarks](#benchmarks) · [Training curves](#training-curves) · [Model math](#how-it-works) · [Developer quick start](#run-from-source) · [Model card](MODEL_CARD.md) · [Release notes](https://github.com/Swarneil1905/eigenseed-public/releases/tag/v0.2.0)
+Now change *afraid of fire* to *afraid of water* and keep the settings fixed. What does the dragon do differently? Does that explain how he overcomes his fear? This is why we [score natural endings and problem resolution separately](#what-it-gets-right).
 
 ## Benchmarks
 
