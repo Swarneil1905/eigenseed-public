@@ -1,0 +1,19 @@
+<div class="wrap">
+  <nav class="links" aria-label="Model resources">
+    <a href="./story-demo.mp4" target="_blank" rel="noopener noreferrer">Watch demo</a>
+    <span>Experimental model · Stories can lose track of details.</span>
+    <a href="https://github.com/Swarneil1905/eigenseed-public" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://huggingface.co/Swarneil19/Eigenseed-Story-30M" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
+    <a href="https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-D65-W-v0.2.0.zip" target="_blank" rel="noopener noreferrer">Download weights</a>
+  </nav>
+  <details id="learn" class="learn card">
+    <summary>How does Story 30M write a story?</summary>
+    <p>The tokenizer splits your opening into small pieces. Eight layers of attention and feed-forward networks use the pieces so far to predict what might come next. The model picks one piece, adds it to the story and repeats. It can see up to 512 tokens, including your opening.</p>
+    <p><strong>Try it.</strong> Give the little dragon a fear of water instead of fire. Keep the same seed. What does the dragon do differently? An ending can sound convincing even if the dragon never faces its fear.</p>
+    <p>On 144 development stories, a blinded AI grader judged 127 endings natural. Only 19 resolved the original problem. Review the text before sharing it.</p>
+    <p><a href="https://github.com/Swarneil1905/eigenseed-public#how-it-works" target="_blank" rel="noopener noreferrer">Explore the math and code ↗</a> &nbsp; <a href="https://github.com/Swarneil1905/eigenseed-public#benchmarks" target="_blank" rel="noopener noreferrer">See the results ↗</a></p>
+  </details>
+  <footer>
+    <details><summary>Credits and licenses</summary><pre>__NOTICES__</pre></details>
+  </footer>
+</div>

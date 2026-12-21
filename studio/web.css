@@ -1,0 +1,57 @@
+.bar a, .links a, .learn a, footer a {color:#305678;font-weight:600;text-decoration:none}
+a:hover {text-decoration:underline;text-underline-offset:3px}
+.bar a {font-size:14px}
+.bar {height:60px}
+.hero .wrap {height:158px}
+.hero {background-size:940px 161px;background-position:calc(50% + 292px) bottom}
+.hero h1 {font-size:56px}
+.hero p {margin-top:7px;font-size:16px}
+.grid {padding:22px 0 16px}
+.entry,.output {padding:20px 24px}
+textarea {height:78px;margin:12px 0 10px}
+#text,textarea {font-size:20px;line-height:1.5}
+#text {margin-top:11px}
+#status {font-size:13px}
+#progress {width:100%;height:5px;accent-color:var(--accent);margin-top:12px}
+#downloadNote {margin-top:11px;font-size:13px;line-height:1.5;color:var(--soft)}
+.model,.settings {padding:17px 20px}
+.control {margin-top:13px}
+.seed {margin-top:14px;padding-top:14px}
+.output {min-height:192px}
+.links,footer {display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;font-size:14px}
+.links {padding:4px 0 22px}
+.links span {margin-right:auto;color:var(--soft);font-size:13px}
+.learn {padding:20px 24px;margin-bottom:20px;line-height:1.6}
+summary {cursor:pointer;font-weight:600}
+.learn p {max-width:76ch;margin-top:12px}
+footer {padding:2px 0 30px;color:var(--soft);font-size:13px}
+footer details {width:100%}
+pre {max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+@media(max-width:900px){.hero p{max-width:42%}.hero h1{font-size:48px}}
+@media(max-width:760px){
+ .hero {background-size:690px 140px;background-position:calc(50% + 164px) bottom}
+ .hero .wrap {height:143px}
+ .hero h1 {font-size:42px}
+ .hero p {font-size:14px;max-width:49%}
+ .bar {gap:12px}.local{display:none}.bar a {font-size:13px}
+ .grid {gap:14px;padding-top:14px}
+ .model {padding:12px 15px}.entry,.output{padding:16px}
+ #downloadNote {width:100%;margin-top:0}
+ #text,textarea {font-size:18px}
+ .links span {width:100%}
+ .links {gap:12px 16px}
+}
+@media(max-width:530px){
+ .hero {background-size:100% 100%,490px 101px;background-position:center,calc(50% + 78px) bottom}
+ .hero .wrap {height:157px}
+ .hero p {max-width:164px}
+ .bar .brand {font-size:18px}
+ .bar {gap:9px}
+ .bar a{font-size:12px}
+ .bar .light{font-size:0;gap:0}
+ .modelRow {justify-content:flex-start}
+ #starter {width:100%}
+ #details {margin-left:auto}
+ .model {gap:9px}
+ .learn {padding:15px}
+}

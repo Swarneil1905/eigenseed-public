@@ -1,6 +1,8 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const opening = $("opening"), output = $("text");
+const hosted = typeof startWeb === "function";
+let pending;
 const starters = [
   "Once upon a time, there was a little dragon who was afraid of fire.",
   "A snail found a boot.",
@@ -14,7 +16,7 @@ function notice(message = "") {
 }
 function refresh() {
   $("count").textContent = Array.from(opening.value).length + " characters";
-  $("generate").disabled = !ready || running || !opening.value.trim();
+  $("generate").disabled = (!ready && !hosted) || running || !opening.value.trim();
   $("clear").disabled = running || !(opening.value || output.textContent);
   $("starter").disabled = running || !!opening.value;
   $("starter").querySelector("span").textContent = opening.value ? "Clear to try a starter" : "Try a story opening";
@@ -73,7 +75,7 @@ $("copy").onclick = async () => {
 $("details").onclick = $("help").onclick = () => $("guide").showModal();
 $("close").onclick = () => $("guide").close();
 $("generate").onclick = () => {
-  if (!ready || running || !opening.value.trim()) return;
+  if ((!ready && !hosted) || running || !opening.value.trim()) return;
   const request = {text: opening.value};
   for (const id of ["temperature", "topP", "length", "seed"]) {
     if (!$(id).reportValidity()) return;
@@ -81,15 +83,34 @@ $("generate").onclick = () => {
   }
   clearResult();
   busy(true);
-  start = performance.now();
-  worker.postMessage(request);
+  if (!ready) {
+    pending = request;
+    startWeb();
+  } else {
+    generate(request);
+  }
 };
-$("stop").onclick = () => { $("stop").disabled = true; worker.postMessage({stop: true}); };
+function generate(request) {
+  start = performance.now();
+  $("hint").textContent = "Reading your opening…";
+  worker.postMessage(request);
+}
+$("stop").onclick = () => {
+  $("stop").disabled = true;
+  if (hosted && controller) controller.abort();
+  else if (worker) worker.postMessage({stop: true});
+};
 function receive({data}) {
   if (data.ready) {
     ready = true;
     $("status").textContent = "Verified locally";
     $("status").className = "ready";
+    if (hosted) {
+      $("progress").hidden = true;
+      $("downloadNote").textContent = "Your text stays in this browser.";
+      if (pending) generate(pending);
+      pending = null;
+    }
     refresh();
   } else if (data.error) {
     if (!ready) return failed();
@@ -107,11 +128,19 @@ function receive({data}) {
     refresh();
   }
 }
-function failed() {
+function failed(cancelled = false) {
+  if (worker) worker.terminate();
+  pending = null;
   ready = false;
   busy(false);
   $("status").textContent = "Unavailable";
   $("status").className = "";
+  if (hosted) {
+    $("progress").hidden = true;
+    $("status").textContent = cancelled === true ? "Loading stopped" : "Try again";
+    if (cancelled !== true) notice("Could not load or verify the model. Check your connection and press Generate again, or use the offline ZIP.");
+    return;
+  }
   notice("Could not start the model. Extract the complete Story Studio ZIP and open Story Studio.html in a current desktop browser.");
 }
 async function unpack(name, size, expected) {
@@ -130,6 +159,9 @@ async function unpack(name, size, expected) {
 async function load() {
   const weights = await unpack("weights", 118004200, "b9017019917b60ab7d1e2c3040a640929759f52b865553aad9dea34e0ee93e09");
   const bpe = await unpack("bpe", 83993, "f90cae1053074e6e9cbffff4a289191c4f6e1dfe73518cc8afd13cd3d275c4a2");
+  initWorker(weights, bpe);
+}
+function initWorker(weights, bpe) {
   const url = URL.createObjectURL(new Blob([$("engine").textContent], {type: "text/javascript"}));
   worker = new Worker(url);
   URL.revokeObjectURL(url);
@@ -138,4 +170,8 @@ async function load() {
   worker.postMessage({weights, bpe, changes: [/*UNICODE_TABLE*/]}, [weights,bpe]);
 }
 refresh();
-load().catch(failed);
+if (hosted) {
+  $("explain").onclick = () => { $("learn").open = true; };
+} else {
+  load().catch(failed);
+}

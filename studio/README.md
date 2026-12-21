@@ -19,3 +19,9 @@ node studio/test.cjs ../Eigenseed-D65-W-v0.2.0 ../eigenseed-build/eigenseed
 ```
 
 This checks the random stream, tokenization, short continuations and context guard. Studio stops at the first 512-position window, accepts openings up to 1,600 UTF-16 code units and samples only complete UTF-8 suffixes. The C++ decoder can roll the context and complete a Unicode scalar over several steps. Studio uses JS arithmetic with Float32 arrays. Rounding and sampling can differ across runtimes and platforms. Studio performance has to be measured separately from native throughput.
+
+## Hosted demo
+
+The hosted version uses the same decoder and tokenizer as the offline ZIP. To build it from the repository root, run `python3.12 -B studio/build_web.py`, then `python3.12 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8000/. Use HTTPS on a public host. GitHub Pages serves `docs/` and the static Hugging Face Space uses the identical `index.html`.
+
+The first Generate request loads the two public files from a pinned Hugging Face revision. Studio checks sizes and SHA-256 digests before transferring buffers to the worker. The Cache API can save another download when available. Both cached files are verified again on load. The demo works without persistent storage. The worker receives your text locally, and Studio never includes it in a network request. The offline ZIP still embeds the files and needs no network.
