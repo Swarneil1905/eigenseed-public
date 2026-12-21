@@ -1,44 +1,55 @@
 <p align="center">
-  <img src="assets/eigenseed-logo.png" width="335" alt="Eigenseed Independent Intelligence Research">
+  <img src="assets/story-mark.svg" width="76" height="76" alt="Eigenseed Story Studio">
 </p>
 
-# Eigenseed Story 30M
+<h1 align="center">Eigenseed Story 30M</h1>
 
-**[Try Story Studio in your browser](https://swarneil1905.github.io/eigenseed-public/)** &nbsp; · &nbsp; [Open on Hugging Face Spaces](https://huggingface.co/spaces/Swarneil19/Eigenseed-Story-Studio) &nbsp; · &nbsp; [Watch the 22-second demo](https://swarneil1905.github.io/eigenseed-public/story-demo.mp4)
+<p align="center">
+  <strong>Write the first line. A small language model writes what comes next.</strong><br>
+  This experimental model was trained from scratch on English stories.<br>
+  It runs on your CPU and keeps your writing in your browser.
+</p>
 
-**Write the first line of a story. Eigenseed continues it on your CPU.** You don’t need a GPU, a Python installation or an account.
+<p align="center">
+  <a href="https://swarneil1905.github.io/eigenseed-public/"><strong>▶ Try Story Studio</strong></a> ·
+  <a href="https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-Story-Studio-v0.2.0.zip"><strong>↓ Download offline app</strong></a> ·
+  <a href="https://huggingface.co/spaces/Swarneil19/Eigenseed-Story-Studio">Hugging Face Space</a> ·
+  <a href="#how-it-works">How it works</a>
+</p>
 
-Eigenseed Story 30M is an experimental English language model with **29.5 million parameters**, trained from scratch on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories). You can [explore the math](#how-it-works), [compare the Python and C++ implementations](#run-from-source) or [inspect the weights on Hugging Face](https://huggingface.co/Swarneil19/Eigenseed-Story-30M).
+<p align="center">
+  <a href="https://github.com/Swarneil1905/eigenseed-public/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/release-v0.2.0-385879" alt="Release v0.2.0"></a>
+  <a href="#where-the-29499904-parameters-come-from"><img src="https://img.shields.io/badge/parameters-29.5M-385879" alt="29.5 million parameters"></a>
+  <a href="https://huggingface.co/Swarneil19/Eigenseed-Story-30M"><img src="https://img.shields.io/badge/weights-Safetensors-bd4323" alt="Safetensors on Hugging Face"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-326753" alt="MIT license"></a>
+</p>
 
-**[Download Story Studio · 118 MB ZIP](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-Story-Studio-v0.2.0.zip)** &nbsp; · &nbsp; **[Download weights + tokenizer · 110 MB ZIP](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-D65-W-v0.2.0.zip)** &nbsp; · &nbsp; [Checksums](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/SHA256SUMS.txt)
-
-[Benchmarks](#benchmarks) · [Training curves](#training-curves) · [Model card](MODEL_CARD.md) · [Release notes](https://github.com/Swarneil1905/eigenseed-public/releases/tag/v0.2.0)
-
-<img src="studio/hills.svg" width="100%" alt="An orange sunset over a mountain lake and a cabin among the trees">
+<p align="center">
+  <a href="https://swarneil1905.github.io/eigenseed-public/story-demo.mp4">
+    <img src="assets/story-studio.gif" width="860" alt="Story 30M continues a story about a dragon afraid of fire. The dragon sees smoke rising from a house and wonders what’s inside.">
+  </a>
+  <br>
+  <sub>First paragraph from a local run, slowed for reading. <a href="https://swarneil1905.github.io/eigenseed-public/story-demo.mp4">Watch the 22-second video ↗</a></sub>
+</p>
 
 ## Write your first story
 
-1. Open [Story Studio](https://swarneil1905.github.io/eigenseed-public/) and type a few sentences or click **Try a story opening**.
-2. Click **Generate**. The first run downloads and verifies about 118 MB of model files from Hugging Face. Your browser may cache them for your next visit.
-3. Read the continuation, then click the dice beside **Seed** and generate another version.
+Open [Story Studio](https://swarneil1905.github.io/eigenseed-public/), type a sentence or select **Try a story opening**, then click **Generate**. The first run downloads and verifies about 118 MB from Hugging Face. You don’t need an account, Python or a GPU.
 
-Your opening and the generated text stay in your browser. The [demo video](https://swarneil1905.github.io/eigenseed-public/story-demo.mp4) replays the first paragraph of a local run, slowed for reading.
+| Goal | Start here |
+| --- | --- |
+| Write offline | [Download Story Studio (118 MB)](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-Story-Studio-v0.2.0.zip), unzip it and open **Story Studio.html**. The model is included. |
+| Run your own code | [Get the weights and tokenizer (110 MB)](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-D65-W-v0.2.0.zip) and follow the [Python or C++ guide](#run-from-source). [Checksums](https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/SHA256SUMS.txt) |
+| Study the model | Explore the [math](#how-it-works), [training curves](#training-curves) and [model card](MODEL_CARD.md). |
 
-**For fully offline use**, extract the Story Studio ZIP and open **Story Studio.html** in a desktop browser. The ZIP includes the model. This version makes no network requests. Both versions need JavaScript, Web Crypto and local workers. If your browser restricts local pages, [run the native program](#run-from-source).
+<details>
+<summary>Try the dragon story with one detail changed</summary>
 
-### Try a small experiment
+Start with *Once upon a time, there was a little dragon who was afraid of fire.* Use temperature **0.7**, top-p **0.9**, a limit of **256 tokens** and seed **4240006657**. Then change *fire* to *water* and generate again. Keep the settings fixed.
 
-> **Opening**<br>
-> Once upon a time, there was a little dragon who was afraid of fire.
->
-> **First paragraph from the released model (D65-W)**<br>
-> One day, he decided to go for a walk in the forest. As he was walking, he saw a big, white smoke coming from a house. He was scared, but he wanted to see what was inside.
+In the original run, the dragon helps a lost girl get home. The ending says he overcame his fear, though he never faced a fire. Does the second story give him a reason to feel brave? This is why we [score natural endings and problem resolution separately](#what-it-gets-right).
 
-The dragon goes on to help a lost girl find her way home. The ending says he has overcome his fear, though he never has to face a fire.
-
-To try this example, use temperature **0.7**, top-p **0.9**, maximum **256** tokens and seed **4240006657**. Different engines can produce different text.
-
-Now change *afraid of fire* to *afraid of water* and keep the settings fixed. What does the dragon do differently? Does that explain how he overcomes his fear? This is why we [score natural endings and problem resolution separately](#what-it-gets-right).
+</details>
 
 ## Benchmarks
 
