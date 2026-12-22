@@ -12,7 +12,8 @@
 
 <p align="center">
   <a href="https://swarneil1905.github.io/eigenseed-public/"><strong>▶ Try Story Studio</strong></a> ·
-  <a href="https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-Story-Studio-v0.2.0.zip"><strong>↓ Download offline app</strong></a> ·
+  <a href="https://swarneil1905.github.io/eigenseed-public/research/story-30m/"><strong>Read the research article</strong></a> ·
+  <a href="https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-Story-Studio-v0.2.0.zip"><strong>↓ Download offline app</strong></a><br>
   <a href="https://huggingface.co/spaces/Swarneil19/Eigenseed-Story-Studio">Hugging Face Space</a> ·
   <a href="#how-it-works">How it works</a>
 </p>

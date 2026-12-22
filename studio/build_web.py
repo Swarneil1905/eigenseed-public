@@ -16,6 +16,7 @@ def build():
 <meta name="description" content="Start a story and watch a 29.5M parameter language model continue it on your CPU. Your story stays in your browser.">
 <title>Eigenseed Story Studio · Write with Story 30M</title>""",
         " Local only</span>": """ On your device</span>
+  <a href="https://swarneil1905.github.io/eigenseed-public/research/story-30m/" target="_blank" rel="noopener noreferrer">Research</a>
   <a href="#learn" id="explain">How it works</a>
   <a href="https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-Story-Studio-v0.2.0.zip" target="_blank" rel="noopener noreferrer">Offline ZIP</a>""",
         'id="help"': 'id="help" aria-label="Studio help"',
