@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducing Eigenseed Story 30M | Eigenseed Research</title>
+<meta name="description" content="How we trained a 29.5M parameter language model on 2.7 million short stories, and why 108 natural endings left the original problem unresolved.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Introducing Eigenseed Story 30M">
+<meta property="og:description" content="What does it take for a small language model to resolve a story? Training curves, a controlled experiment, sample output and open weights.">
+<meta property="og:image" content="https://swarneil1905.github.io/eigenseed-public/research/story-30m/dragon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="article.css">
+<script defer src="figures.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">Skip to article</a>
+<header><div class="shell"><a href="#top" class="brand"><img src="mark.svg" width="33" height="33" alt="">Eigenseed</a>
+<nav aria-label="Resources">
+<a href="#article">Research</a>
+<a class="out" href="https://github.com/Swarneil1905/eigenseed-public">GitHub</a>
+<a class="out" href="https://huggingface.co/Swarneil19/Eigenseed-Story-30M">Hugging Face</a>
+<a class="studio" href="https://swarneil1905.github.io/eigenseed-public/"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M2 1L12 7 2 13Z" fill="currentColor"/></svg>Try Story Studio</a>
+</nav></div><div id="progress"></div></header>
+<main class="shell">
+<div class="intro">
+<div class="meta"><b>Model release</b><time datetime="2026-12-22">December 22, 2026</time><a href="https://github.com/Swarneil1905">Swarneil Pradhan</a></div>
+<h1>Introducing Eigenseed Story 30M</h1>
+<p>We trained a language model from scratch on 2.7 million short stories. Of 144 continuations, 127 sounded like natural endings. Only 19 solved the problem in the opening.</p>
+</div>
+<img class="cover" src="dragon.jpg" alt="A dragon and a girl look across a valley at smoke rising from a cottage." width="2172" height="724" fetchpriority="high">
+<div class="paper" id="article">
+<aside>
+<nav aria-label="In this article">
+<div class="micro">In this article</div>
+<a href="#release" aria-current="location">The release</a>
+<a href="#pretraining">Pretraining</a>
+<a href="#weighting">Weighting the loss</a>
+<a href="#experiment">The controlled experiment</a>
+<a href="#evaluation">Story evaluation</a>
+<a href="#prediction">Prediction and recall</a>
+<a href="#run">Run the model</a>
+</nav></aside>
+<article>
+<section id="release">
+<p class="lead">What would a dragon who’s afraid of fire have to do for you to believe he’s overcome his fear?</p>
+<p>We gave <a href="https://huggingface.co/Swarneil19/Eigenseed-Story-30M">Story 30M</a> that premise. The dragon sees smoke rising from a house, meets a lost girl and walks her home. The model ends the story like this.</p>
+<blockquote>“From that day on, the little dragon was never scared of fire again. He knew he could be brave and help others.”</blockquote>
+<p>The girl gets home. The dragon never faces a fire. Helping her gives him a reason to feel brave, but the ending leaves his fear of fire unexplained.</p>
+<details class="sample"><summary>Read the full generation</summary>
+<div class="sampletext"><b>Opening</b><p>Once upon a time, there was a little dragon who was afraid of fire.</p>
+<b>Continuation</b><div id="transcript"><p>One day, he decided to go for a walk in the forest. As he was walking, he saw a big, white smoke coming from a house. He was scared, but he wanted to see what was inside.</p><p>He slowly walked towards the house, and then he saw a little girl. She was crying and crying. The little dragon asked her what was wrong. She said that she was lost and didn't know how to get home.</p><p>The dragon wanted to help the little girl, so he said he would lead her home. He took her hand and led her to her house. When they got there, the little girl saw her house and was very happy. She thanked the dragon for his help.</p><p>The little dragon felt proud that he had helped the little girl. He waved goodbye and went on his way. From that day on, the little dragon was never scared of fire again. He knew he could be brave and help others.</p></div>
+<small>Temperature 0.7 · top-p 0.9 · seed 4240006657 · limit 256 tokens. This example illustrates the issue and is separate from the scored panel.</small>
+<a href="https://swarneil1905.github.io/eigenseed-public/story-demo.mp4">Watch the first paragraph in Story Studio ↗</a></div></details>
+<p>We’re releasing the <a href="https://huggingface.co/Swarneil19/Eigenseed-Story-30M/tree/main">weights and tokenizer</a> for an English story model with 29.5 million parameters, along with <a href="https://github.com/Swarneil1905/eigenseed-public#run-from-source">Python and C++ inference code</a> and <a href="https://swarneil1905.github.io/eigenseed-public/">Story Studio</a>, which runs on a CPU in your browser. The small size lets you change one detail in a prompt and see what survives in the next few paragraphs.</p>
+<p>Our experiment asked whether spending more of the training loss on the action that solves a problem would help the model follow through. We saw a gain in one controlled comparison. It fell short of the improvement we’d set out to measure.</p>
+</section>
+<section id="pretraining">
+<h2>Training the base model</h2>
+<p>We started with random weights and <a href="https://arxiv.org/abs/2305.07759">TinyStories</a>, Ronen Eldan and Yuanzhi Li’s collection of synthetic children’s stories. We kept the publisher’s validation split separate. After screening and deduplication we had 2,695,494 English training stories from the <a href="https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64">V2 GPT-4 training set</a>.</p>
+<p>We trained a byte pair tokenizer on the first 21,090 training stories. It starts with 256 byte values, learns 7,935 merges and reserves one token for the end of a story. The model uses the same table to look up each input token and score the next one.</p>
+<table><caption>Foundation 30M architecture</caption><tbody>
+<tr><th scope="row">Decoder</th><td>8 layers, 8 attention heads per layer</td></tr>
+<tr><th scope="row">Hidden width</th><td>512, with 64 dimensions per head</td></tr>
+<tr><th scope="row">Position and normalization</th><td>Rotary embeddings and pre-RMSNorm</td></tr>
+<tr><th scope="row">Feed-forward layers</th><td>SwiGLU, inner width 1,376</td></tr>
+<tr><th scope="row">Vocabulary and context</th><td>8,192 tokens, 512 positions</td></tr>
+<tr><th scope="row">Trainable parameters</th><td>29,499,904</td></tr>
+</tbody></table>
+<p>One pass through the corpus gave us 532,700,060 scored positions across 32,514 optimizer updates. Recovering from interruptions required recomputing another 36,683,776 positions. We trained on Apple silicon with AdamW, warming up for 326 updates before decaying the learning rate from 0.0005 to 0.00005.</p>
+<figure class="linechart"><div class="fighead"><strong>Base model training loss</strong><span>Nats per target</span></div>
+<svg id="curve" viewBox="0 0 660 244" role="img" aria-label="Windowed mean loss falls from 5.85 to 1.17 nats over 32,514 updates.">
+<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#287c9f" stop-opacity=".22"/><stop offset="1" stop-color="#287c9f" stop-opacity=".02"/></linearGradient></defs>
+<path stroke="#dfe6e8" d="M36 178H617"/><text x="20" y="183" text-anchor="end">1</text>
+<path stroke="#dfe6e8" d="M36 147H617"/><text x="20" y="152" text-anchor="end">2</text>
+<path stroke="#dfe6e8" d="M36 116H617"/><text x="20" y="121" text-anchor="end">3</text>
+<path stroke="#dfe6e8" d="M36 85H617"/><text x="20" y="90" text-anchor="end">4</text>
+<path stroke="#dfe6e8" d="M36 54H617"/><text x="20" y="59" text-anchor="end">5</text>
+<path stroke="#dfe6e8" d="M36 23H617"/><text x="20" y="28" text-anchor="end">6</text>
+<text x="36.00" y="203" text-anchor="middle">128</text>
+<text x="181.45" y="203" text-anchor="middle">512</text>
+<text x="326.91" y="203" text-anchor="middle">2,048</text>
+<text x="472.36" y="203" text-anchor="middle">8,192</text>
+<text x="617.00" y="203" text-anchor="middle">32,514</text>
+<text x="326" y="238" text-anchor="middle">Optimizer update (log scale)</text><polygon points="36,178 36.00,27.74 108.73,108.80 151.27,127.59 181.45,136.40 204.87,141.82 224.00,145.19 240.17,147.72 254.18,149.88 266.54,151.55 277.59,152.38 287.59,153.78 296.72,154.66 305.12,155.22 312.90,156.31 320.14,156.73 326.91,157.31 333.27,157.89 339.27,158.14 344.94,158.68 350.32,159.05 355.44,159.18 360.32,159.62 364.99,159.96 369.45,160.30 373.73,160.52 377.85,160.81 381.81,160.95 385.62,160.96 389.31,161.55 392.86,161.46 396.30,161.98 399.64,162.08 402.86,162.22 406.00,162.54 409.04,162.69 411.99,162.72 414.87,163.10 417.67,163.05 420.39,163.38 423.05,163.49 425.64,163.58 428.17,163.55 430.64,163.82 433.05,163.68 435.41,163.94 437.71,164.25 439.97,164.47 442.18,164.32 444.34,164.73 446.46,164.66 448.54,164.74 450.58,164.78 452.57,164.98 454.54,164.92 456.46,165.08 458.35,165.24 460.21,165.17 462.03,165.58 463.83,165.30 465.59,165.62 467.33,165.40 469.03,165.77 470.71,165.62 472.36,165.93 473.99,165.68 475.59,166.09 477.17,166.00 478.72,166.01 480.26,166.00 481.76,166.20 483.25,166.21 484.72,166.39 486.17,166.60 487.60,166.49 489.00,166.60 490.39,166.70 491.76,166.77 493.12,166.61 494.46,166.71 495.78,166.92 497.08,167.00 498.37,166.85 499.64,167.13 500.89,167.15 502.14,167.26 503.36,167.30 504.58,167.49 505.78,167.48 506.96,167.39 508.13,167.43 509.29,167.48 510.44,167.73 511.57,167.69 512.70,167.64 513.81,167.86 514.90,167.68 515.99,168.10 517.07,167.90 518.13,168.16 519.19,167.91 520.23,168.08 521.27,167.94 522.29,168.17 523.30,168.15 524.31,168.16 525.30,168.16 526.29,168.51 527.26,168.35 528.23,168.56 529.19,168.43 530.14,168.34 531.08,168.54 532.01,168.62 532.94,168.64 533.85,168.75 534.76,168.83 535.66,168.58 536.55,168.92 537.44,169.01 538.32,168.95 539.19,168.83 540.05,168.99 540.91,169.23 541.76,169.26 542.60,169.46 543.44,169.31 544.27,169.32 545.09,169.28 545.91,169.39 546.72,169.45 547.52,169.39 548.32,169.54 549.11,169.55 549.90,169.40 550.68,169.58 551.45,169.53 552.22,169.75 552.98,169.82 553.74,169.71 554.49,169.94 555.24,169.96 555.98,169.90 556.72,170.06 557.45,169.90 558.17,169.72 558.89,170.00 559.61,170.11 560.32,170.32 561.03,170.35 561.73,170.11 562.43,170.37 563.12,170.25 563.81,170.42 564.49,170.45 565.17,170.49 565.85,170.40 566.52,170.45 567.18,170.41 567.84,170.64 568.50,170.64 569.16,170.80 569.81,170.77 570.45,170.72 571.09,170.98 571.73,170.72 572.36,170.75 573.00,170.79 573.62,171.02 574.24,170.71 574.86,171.02 575.48,171.05 576.09,171.16 576.70,171.18 577.30,170.98 577.90,171.14 578.50,171.10 579.10,171.25 579.69,171.26 580.28,171.23 580.86,171.37 581.44,171.10 582.02,171.32 582.59,171.33 583.17,171.28 583.74,171.56 584.30,171.60 584.86,171.56 585.42,171.39 585.98,171.62 586.53,171.66 587.08,171.51 587.63,171.79 588.18,171.76 588.72,171.72 589.26,171.73 589.80,171.73 590.33,171.81 590.86,171.97 591.39,171.97 591.92,171.82 592.44,172.02 592.96,172.06 593.48,171.96 593.99,172.00 594.51,172.00 595.02,172.13 595.52,172.03 596.03,172.12 596.53,172.18 597.03,172.13 597.53,172.12 598.03,172.03 598.52,172.31 599.01,172.08 599.50,172.23 599.99,172.33 600.47,172.37 600.96,172.21 601.44,172.47 601.92,172.40 602.39,172.29 602.86,172.35 603.34,172.31 603.81,172.57 604.27,172.47 604.74,172.49 605.20,172.43 605.66,172.37 606.12,172.31 606.58,172.55 607.03,172.69 607.49,172.63 607.94,172.65 608.39,172.50 608.84,172.62 609.28,172.58 609.73,172.58 610.17,172.67 610.61,172.68 611.04,172.72 611.48,172.63 611.92,172.63 612.35,172.73 612.78,172.51 613.21,172.88 613.64,172.65 614.06,172.83 614.49,172.78 614.91,172.77 615.33,172.92 615.75,172.73 616.16,172.87 616.58,172.83 616.99,172.71 617.00,172.85 617,178" fill="url(#shade)"/><polyline points="36.00,27.74 108.73,108.80 151.27,127.59 181.45,136.40 204.87,141.82 224.00,145.19 240.17,147.72 254.18,149.88 266.54,151.55 277.59,152.38 287.59,153.78 296.72,154.66 305.12,155.22 312.90,156.31 320.14,156.73 326.91,157.31 333.27,157.89 339.27,158.14 344.94,158.68 350.32,159.05 355.44,159.18 360.32,159.62 364.99,159.96 369.45,160.30 373.73,160.52 377.85,160.81 381.81,160.95 385.62,160.96 389.31,161.55 392.86,161.46 396.30,161.98 399.64,162.08 402.86,162.22 406.00,162.54 409.04,162.69 411.99,162.72 414.87,163.10 417.67,163.05 420.39,163.38 423.05,163.49 425.64,163.58 428.17,163.55 430.64,163.82 433.05,163.68 435.41,163.94 437.71,164.25 439.97,164.47 442.18,164.32 444.34,164.73 446.46,164.66 448.54,164.74 450.58,164.78 452.57,164.98 454.54,164.92 456.46,165.08 458.35,165.24 460.21,165.17 462.03,165.58 463.83,165.30 465.59,165.62 467.33,165.40 469.03,165.77 470.71,165.62 472.36,165.93 473.99,165.68 475.59,166.09 477.17,166.00 478.72,166.01 480.26,166.00 481.76,166.20 483.25,166.21 484.72,166.39 486.17,166.60 487.60,166.49 489.00,166.60 490.39,166.70 491.76,166.77 493.12,166.61 494.46,166.71 495.78,166.92 497.08,167.00 498.37,166.85 499.64,167.13 500.89,167.15 502.14,167.26 503.36,167.30 504.58,167.49 505.78,167.48 506.96,167.39 508.13,167.43 509.29,167.48 510.44,167.73 511.57,167.69 512.70,167.64 513.81,167.86 514.90,167.68 515.99,168.10 517.07,167.90 518.13,168.16 519.19,167.91 520.23,168.08 521.27,167.94 522.29,168.17 523.30,168.15 524.31,168.16 525.30,168.16 526.29,168.51 527.26,168.35 528.23,168.56 529.19,168.43 530.14,168.34 531.08,168.54 532.01,168.62 532.94,168.64 533.85,168.75 534.76,168.83 535.66,168.58 536.55,168.92 537.44,169.01 538.32,168.95 539.19,168.83 540.05,168.99 540.91,169.23 541.76,169.26 542.60,169.46 543.44,169.31 544.27,169.32 545.09,169.28 545.91,169.39 546.72,169.45 547.52,169.39 548.32,169.54 549.11,169.55 549.90,169.40 550.68,169.58 551.45,169.53 552.22,169.75 552.98,169.82 553.74,169.71 554.49,169.94 555.24,169.96 555.98,169.90 556.72,170.06 557.45,169.90 558.17,169.72 558.89,170.00 559.61,170.11 560.32,170.32 561.03,170.35 561.73,170.11 562.43,170.37 563.12,170.25 563.81,170.42 564.49,170.45 565.17,170.49 565.85,170.40 566.52,170.45 567.18,170.41 567.84,170.64 568.50,170.64 569.16,170.80 569.81,170.77 570.45,170.72 571.09,170.98 571.73,170.72 572.36,170.75 573.00,170.79 573.62,171.02 574.24,170.71 574.86,171.02 575.48,171.05 576.09,171.16 576.70,171.18 577.30,170.98 577.90,171.14 578.50,171.10 579.10,171.25 579.69,171.26 580.28,171.23 580.86,171.37 581.44,171.10 582.02,171.32 582.59,171.33 583.17,171.28 583.74,171.56 584.30,171.60 584.86,171.56 585.42,171.39 585.98,171.62 586.53,171.66 587.08,171.51 587.63,171.79 588.18,171.76 588.72,171.72 589.26,171.73 589.80,171.73 590.33,171.81 590.86,171.97 591.39,171.97 591.92,171.82 592.44,172.02 592.96,172.06 593.48,171.96 593.99,172.00 594.51,172.00 595.02,172.13 595.52,172.03 596.03,172.12 596.53,172.18 597.03,172.13 597.53,172.12 598.03,172.03 598.52,172.31 599.01,172.08 599.50,172.23 599.99,172.33 600.47,172.37 600.96,172.21 601.44,172.47 601.92,172.40 602.39,172.29 602.86,172.35 603.34,172.31 603.81,172.57 604.27,172.47 604.74,172.49 605.20,172.43 605.66,172.37 606.12,172.31 606.58,172.55 607.03,172.69 607.49,172.63 607.94,172.65 608.39,172.50 608.84,172.62 609.28,172.58 609.73,172.58 610.17,172.67 610.61,172.68 611.04,172.72 611.48,172.63 611.92,172.63 612.35,172.73 612.78,172.51 613.21,172.88 613.64,172.65 614.06,172.83 614.49,172.78 614.91,172.77 615.33,172.92 615.75,172.73 616.16,172.87 616.58,172.83 616.99,172.71 617.00,172.85" stroke="#1b5471" stroke-linejoin="round" stroke-width="3" fill="none"/>
+<circle cx="36.00" cy="27.74" r="5" fill="#cf502c"/><text fill="#102942" font-weight="600" x="49.00" y="31.74">5.85</text>
+<circle cx="617.00" cy="172.85" r="5" fill="#cf502c"/><text fill="#102942" font-weight="600" x="575.00" y="152.85">1.17</text>
+</svg>
+<figcaption><b>Figure 1.</b> Mean loss per training window. The horizontal axis uses a log scale to show the early drop. Each point covers 128 updates, except the last two-update window. <a href="https://github.com/Swarneil1905/eigenseed-public/blob/main/metrics/training.csv">Source data</a></figcaption></figure>
+<p>By the halfway mark, the base model needed 0.4375 bits per byte to predict text on the development set. At the end it needed 0.3970. To find out whether it could finish a plot, we needed a different test.</p>
+</section>
+<section id="weighting">
+<h2>Giving the solution more weight</h2>
+<p>Consider two sentences. “She found the key under the mat.” “Everyone was happy.” If the problem was a missing key, the first sentence tells us what changed. A standard training objective gives each token in both sentences equal weight.</p>
+<p>For fine-tuning, an AI annotator marked the actions that resolved the problem in 983 of 1,024 endings. We left the remaining 41 unchanged. We also mixed in 165 complete stories to keep training on ordinary prose.</p>
+<p>Within one ending, let <i>p</i> be the fraction of its text tokens marked as part of the solution. We gave marked tokens twice the weight of unmarked tokens, then divided both weights by <i>1 + p</i> so the total stayed constant.</p>
+<figure class="weights">
+<div class="fighead"><label for="marked">Marked tokens in an 80-token ending</label><output for="marked" id="howmany">20 / 80</output></div>
+<input disabled id="marked" type="range" min="0" max="80" value="20" aria-label="Number of marked tokens">
+<div class="share"><label>Uniform loss</label><div><i id="uniform"></i></div><strong id="uval">25%</strong></div>
+<div class="share"><label>Weighted loss</label><div><i id="weighted"></i></div><strong id="wval">40%</strong></div>
+<p id="math" aria-live="polite">20 × 1.60 + 60 × 0.80 = 80</p>
+<figcaption><b>Figure 2.</b> Move the slider to change the number of marked tokens. The colored portion shows their share of the total loss weight. The weighted share equals 2<i>p</i> / (1 + <i>p</i>).</figcaption></figure>
+<p>Across 128 fine-tuning updates, the weighting moved about 6.61% of the total training weight onto the marked spans. End markers and replay stories kept their original weights. All 128 updates hit the gradient clipping threshold, so a doubled token weight doesn’t imply a doubled change in the model.</p>
+</section>
+<section id="experiment">
+<h2>Did weighting help?</h2>
+<p>We trained two copies of the same base model on the same text in the same order. One used uniform loss. The other used the weighting rule above. A ChatGPT grader who could not see model identities assessed the continuations on the same 144 openings.</p>
+<table class="numbers"><caption>Problem resolution on the same 144 openings</caption>
+<thead><tr><th scope="col">Training objective</th><th scope="col">Resolved</th><th scope="col">Rate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Uniform loss</th><td>13 / 144</td><td>9.0%</td></tr>
+<tr><th scope="row">Weighted loss</th><td>24 / 144</td><td>16.7%</td></tr>
+</tbody></table>
+<p>On 17 openings the weighted model solved a problem the control missed. On six it lost a solution the control had found. The net difference was <strong>+7.64 percentage points</strong> (exact two-sided McNemar test, <i>p</i> = 0.0347). We had set a minimum of 18 net gains before the experiment. We got 11.</p>
+<p>The result is sensitive to the grading of individual stories. Turning one of those 17 wins into a tie would raise the <i>p</i>-value to 0.0525.</p>
+</section>
+<section id="evaluation">
+<h2>How often did the story hold together?</h2>
+<p>For the release assessment, we included the weighted model in a separate three-model comparison on the same openings. We used the primary blinded ChatGPT ratings for one continuation per opening. The chart below shows the released model alone.</p>
+<figure class="results">
+<div class="fighead"><strong>Story quality by opening</strong><span id="panelN">144 stories</span></div>
+<div class="filters" role="group" aria-label="Story category" hidden>
+<button aria-pressed="true">All</button><button aria-pressed="false">Practical</button><button aria-pressed="false">Social</button><button aria-pressed="false">Objects</button>
+</div>
+<div id="bars" aria-live="polite">
+<div class="bar" data-values="131 44 42 45"><span>Grammar</span><div class="track"><i style="width:90.972%"></i></div><b>131 / 144</b><strong>91.0%</strong></div>
+<div class="bar" data-values="127 42 44 41"><span>Natural ending</span><div class="track"><i style="width:88.194%"></i></div><b>127 / 144</b><strong>88.2%</strong></div>
+<div class="bar" data-values="99 28 39 32"><span>Relevance</span><div class="track"><i style="width:68.750%"></i></div><b>99 / 144</b><strong>68.8%</strong></div>
+<div class="bar" data-values="45 18 17 10"><span>Entity consistency</span><div class="track"><i style="width:31.250%"></i></div><b>45 / 144</b><strong>31.3%</strong></div>
+<div class="bar" data-values="19 3 10 6"><span>Problem resolved</span><div class="track"><i style="width:13.194%"></i></div><b>19 / 144</b><strong>13.2%</strong></div>
+<div class="bar" data-values="14 3 6 5"><span>All checks passed</span><div class="track"><i style="width:9.722%"></i></div><b>14 / 144</b><strong>9.7%</strong></div>
+</div>
+<figcaption><b>Figure 3.</b> An ending can pass several criteria. The last row requires all five and the mechanical checks. Each category has 48 openings. <a href="https://github.com/Swarneil1905/eigenseed-public/blob/main/MODEL_CARD.md">Grading details</a></figcaption>
+</figure>
+<p>Of the 127 endings that sounded natural, <strong>108 left the original problem unresolved</strong>. Object tracking was particularly difficult. The model kept the characters and objects consistent in just 10 of those 48 stories.</p>
+<p>We set a target of 96 stories passing every check. Only 14 did. A second grader reviewed 108 of the 432 responses across all three models and disagreed on usability twice. Both graders were AI systems. We have no independent human assessment.</p>
+<h3>Why did the same model score 24 and then 19?</h3>
+<p>The two comparisons used the same development openings and different grading sessions. The earlier assessment credited 24 resolutions and 17 usable stories. The later one credited 19 resolutions and 14 usable stories. We can’t isolate the cause of that difference. We report both scores separately because combining them would count the same openings twice.</p>
+</section>
+<section id="prediction">
+<h2>Better stopping, slightly worse prediction</h2>
+<p>We measured next-token prediction on 1,024 development stories and recall on a separate set of 12 scenarios. Bits per byte measures how much information the model needs to predict each byte of text. Lower is better. A simple baseline that sees only the previous token scored 1.2750.</p>
+<table class="numbers"><caption>Base model and released model</caption><thead><tr><th>Measure</th><th>Foundation</th><th>Story 30M</th></tr></thead><tbody>
+<tr><th>Text bits per byte</th><td>0.397047</td><td>0.405014</td></tr>
+<tr><th>Token perplexity</th><td>3.0542</td><td>3.1221</td></tr>
+<tr><th>End-token loss (nats)</th><td>0.3393</td><td>0.2617</td></tr>
+<tr><th>Sampled replies reaching the end marker</th><td>328 / 768</td><td>574 / 768</td></tr>
+<tr><th>Both answers correct after a fact changed</th><td>281 / 384</td><td>279 / 384</td></tr>
+</tbody></table>
+<p>For the recall test, we changed a fact in each scenario so that the right answer reversed. We sampled each version with 32 seeds. Story 30M stopped on its own in 246 more replies, yet it answered both versions correctly in two fewer pairs. The 384 pairs repeat the same 12 scenarios, so that small difference tells us little about new situations. <a href="https://github.com/Swarneil1905/eigenseed-public/tree/main/metrics">Inspect the measurements</a>.</p>
+</section>
+<section id="run">
+<h2>Run Story 30M</h2>
+<p>Start with <a href="https://swarneil1905.github.io/eigenseed-public/">Story Studio</a> or the <a href="https://huggingface.co/spaces/Swarneil19/Eigenseed-Story-Studio">Hugging Face Space</a>. The first generation loads about 118 MB. Your prompt and the continuation stay in your browser. Try replacing “fire” with “water” in the dragon opening while keeping the seed fixed.</p>
+<div class="downloads"><a href="https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-D65-W-v0.2.0.zip">Weights and tokenizer <span>110 MB · ZIP ↓</span></a><a href="https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/Eigenseed-Story-Studio-v0.2.0.zip">Offline Story Studio <span>118 MB · ZIP ↓</span></a></div>
+<p>For Python, start in a fresh Python 3.12 environment. The <a href="https://huggingface.co/Swarneil19/Eigenseed-Story-30M/tree/main">Hugging Face repository</a> includes the decoder and a list of its dependencies. Review the downloaded code before running the second block.</p>
+<div class="code"><button hidden>Copy</button><pre><code>python -m pip install "huggingface_hub==0.36.2"
+hf download Swarneil19/Eigenseed-Story-30M --local-dir Eigenseed-Story-30M
+cd Eigenseed-Story-30M</code></pre></div>
+<div class="code"><button hidden>Copy</button><pre><code>python -m pip install -r requirements.txt
+python generate.py . "A snail found a boot." --temperature 0.7 --top-p 0.9 --seed 17 --cap 128</code></pre></div>
+<p>For C++17, see the <a href="https://github.com/Swarneil1905/eigenseed-public/tree/v0.2.0/runtime">native runtime</a>. You can verify the downloads against the <a href="https://github.com/Swarneil1905/eigenseed-public/releases/download/v0.2.0/SHA256SUMS.txt">release checksums</a>.</p>
+<h3>What’s included</h3>
+<p>Version 0.2.0 includes the D65-W weights in FP32 Safetensors, its tokenizer, inference code and numerical tests. The <a href="https://github.com/Swarneil1905/eigenseed-public/blob/main/REPRODUCE.md">training record</a> describes how we built the model. The training pipeline, corpus and evaluation prompts remain outside the release.</p>
+<p>The <a href="https://github.com/Swarneil1905/eigenseed-public/blob/main/LICENSE">MIT license</a> covers our rights in the code, weights and tokenizer. See the <a href="https://github.com/Swarneil1905/eigenseed-public/blob/main/NOTICES.md">notices</a> for attribution. Story 30M is experimental. It can contradict the opening, repeat text or produce inappropriate content. Review its output before sharing and avoid unsupervised use by children.</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="shell"><a href="#top" class="brand"><img src="mark.svg" width="27" height="27" alt="">Eigenseed</a><a href="https://github.com/Swarneil1905/eigenseed-public">GitHub ↗</a><a href="https://huggingface.co/Swarneil19/Eigenseed-Story-30M">Model card ↗</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
